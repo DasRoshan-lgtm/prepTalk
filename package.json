@@ -1,0 +1,14 @@
+{
+  "name": "preptalk-ai-workspace",
+  "version": "1.0.0",
+  "description": "PREPTALK AI Study Planner & Leaderboard Platform",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev": "npm --prefix backend run dev",
+    "start": "node backend/src/server.js"
+  },
+  "keywords": ["ai", "study-planner", "education"],
+  "author": "",
+  "license": "ISC"
+}
