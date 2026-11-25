@@ -9,21 +9,21 @@ export const Button = ({
   type = 'button',
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
+  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-md transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer tracking-tight';
 
   const sizes = {
     sm: 'px-3 py-1.5 text-xs',
-    md: 'px-4 py-2.5 text-sm',
-    lg: 'px-6 py-3.5 text-base'
+    md: 'px-4 py-2 text-sm',
+    lg: 'px-5 py-2.5 text-base'
   };
 
   const variants = {
-    primary: 'bg-brand-600 hover:bg-brand-700 text-white shadow-sm hover:shadow glow-indigo focus:ring-brand-500',
-    secondary: 'bg-slate-100 hover:bg-slate-200 text-slate-700 focus:ring-slate-400',
-    accent: 'bg-emerald-600 hover:bg-emerald-700 text-white glow-teal focus:ring-emerald-500',
-    outline: 'border border-slate-300 hover:bg-slate-50 text-slate-700 focus:ring-brand-500',
-    danger: 'bg-rose-600 hover:bg-rose-700 text-white focus:ring-rose-500',
-    ghost: 'hover:bg-slate-100 text-slate-600'
+    primary: 'bg-[#F45A0A] hover:bg-[#DC4E06] text-white shadow-xs focus:ring-[#F45A0A] active:bg-[#B83E02]',
+    secondary: 'bg-[#0A0A0A] hover:bg-stone-900 text-white focus:ring-stone-600 shadow-xs active:bg-black',
+    accent: 'bg-[#F45A0A] hover:bg-[#DC4E06] text-white focus:ring-[#F45A0A]',
+    outline: 'border border-stone-300 hover:border-stone-900 hover:text-stone-950 text-stone-700 bg-white focus:ring-stone-400',
+    danger: 'bg-stone-900 hover:bg-rose-700 text-white focus:ring-rose-500',
+    ghost: 'hover:bg-stone-100 text-stone-700 hover:text-stone-900'
   };
 
   return (

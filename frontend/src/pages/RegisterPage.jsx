@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { User, Mail, Lock, Eye, EyeOff, ArrowRight, AlertCircle, GraduationCap, BookOpen } from 'lucide-react';
+import { User, Mail, Lock, Eye, EyeOff, ArrowRight, AlertCircle, BookOpen, GraduationCap } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore.js';
 
 export default function RegisterPage() {
@@ -42,34 +42,35 @@ export default function RegisterPage() {
   const displayError = localError || error;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-950 px-4 py-12">
+    <div className="min-h-screen flex items-center justify-center bg-[#FAF8F5] px-4 py-12 text-stone-900">
       <div className="w-full max-w-md">
-        {/* Logo */}
-        <div className="text-center mb-8">
+        {/* Brand Header */}
+        <div className="text-left mb-8">
           <Link to="/" className="inline-flex items-center gap-2.5 mb-6">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg">
-              <svg viewBox="0 0 24 24" fill="white" className="w-5 h-5">
-                <path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z" />
-              </svg>
+            <div className="w-8 h-8 rounded-lg bg-stone-950 text-white flex items-center justify-center font-bold text-sm">
+              <span className="text-orange-500 font-serif text-base">P</span>
             </div>
-            <span className="text-white font-extrabold text-xl">PREPTALK</span>
+            <span className="text-stone-950 font-black text-lg tracking-tight">PREPTALK</span>
           </Link>
-          <h1 className="text-2xl font-bold text-white">Create your account</h1>
-          <p className="text-slate-400 mt-1">Start your AI-powered learning journey</p>
+          <h1 className="text-2xl font-black text-stone-950 tracking-tight">Create your academic profile</h1>
+          <p className="text-stone-700 text-sm mt-1">Start structured curriculum management and timetable synchronization.</p>
         </div>
 
-        <div className="bg-slate-900 border border-white/10 rounded-3xl p-8 shadow-2xl">
+        {/* Form Card */}
+        <div className="bg-white border border-stone-200/90 rounded-xl p-8 shadow-card text-left">
           {displayError && (
-            <div className="flex items-center gap-2 p-3 mb-5 rounded-xl bg-red-950/50 border border-red-500/30 text-red-400 text-sm">
-              <AlertCircle className="w-4 h-4 flex-shrink-0" />
-              {displayError}
+            <div className="flex items-center gap-2.5 p-3.5 mb-5 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium">
+              <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-600" />
+              <span>{displayError}</span>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Role Toggle */}
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-2">I am a…</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                Account Role
+              </label>
               <div className="grid grid-cols-2 gap-3">
                 {[
                   { value: 'student', icon: BookOpen, label: 'Student' },
@@ -79,131 +80,134 @@ export default function RegisterPage() {
                     key={value}
                     type="button"
                     onClick={() => setForm(f => ({ ...f, role: value }))}
-                    className={`flex items-center gap-2 justify-center py-2.5 rounded-xl border text-sm font-medium transition-all ${
+                    className={`py-2 px-3 rounded-lg border text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                       form.role === value
-                        ? 'bg-indigo-600 border-indigo-500 text-white shadow-lg shadow-indigo-900/30'
-                        : 'bg-slate-800 border-white/10 text-slate-400 hover:border-indigo-500/50 hover:text-slate-200'
+                        ? 'border-stone-950 bg-stone-950 text-white shadow-sm'
+                        : 'border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100'
                     }`}
                   >
                     <Icon className="w-4 h-4" />
-                    {label}
+                    <span>{label}</span>
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Class / Degree Selection Dropdown */}
-            <div>
-              <label className="block text-sm font-medium text-slate-300 mb-1.5">
-                {form.role === 'educator' ? 'Department / Assigned Class' : 'Class / Degree Program'}
-              </label>
-              <div className="relative">
-                <GraduationCap className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+            {/* Target Program (if student) */}
+            {form.role === 'student' && (
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                  Academic Degree / Department
+                </label>
                 <select
                   value={form.studentClass}
                   onChange={e => setForm(f => ({ ...f, studentClass: e.target.value }))}
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-800 border border-white/10 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all cursor-pointer text-sm"
+                  className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-stone-900 focus:ring-1 focus:ring-stone-900 transition-colors"
                 >
                   <option value="MCA">MCA (Master of Computer Applications)</option>
                   <option value="BCA">BCA (Bachelor of Computer Applications)</option>
-                  <option value="B.TECH">B.TECH (Computer Science & Engineering)</option>
-                  <option value="M.TECH">M.TECH (Computer Science / AI)</option>
-                  <option value="B.SC CS">B.SC (Computer Science / IT)</option>
-                  <option value="M.SC IT">M.SC (Information Technology)</option>
-                  <option value="MBA">MBA (Information Systems & Analytics)</option>
-                  <option value="Diploma">Diploma in Engineering</option>
-                  <option value="Other">Other Academic Program</option>
+                  <option value="B.TECH">B.Tech (Computer Science & Eng)</option>
+                  <option value="M.TECH">M.Tech (Advanced Computing)</option>
                 </select>
               </div>
-            </div>
+            )}
 
-            {/* Name */}
+            {/* Full Name */}
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-1.5">Full name</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                Full Name
+              </label>
               <div className="relative">
-                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-600" />
                 <input
                   type="text"
                   value={form.name}
                   onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
                   required
-                  placeholder="Arjun Sharma"
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-800 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                  placeholder="Alex Mercer"
+                  className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-lg text-sm text-stone-900 placeholder-stone-400 focus:bg-white focus:border-stone-900 focus:ring-1 focus:ring-stone-900 transition-colors"
                 />
               </div>
             </div>
 
             {/* Email */}
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-1.5">Email address</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                Email Address
+              </label>
               <div className="relative">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-600" />
                 <input
                   type="email"
                   value={form.email}
                   onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
                   required
-                  placeholder="you@example.com"
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-800 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                  placeholder="name@university.edu"
+                  className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-lg text-sm text-stone-900 placeholder-stone-400 focus:bg-white focus:border-stone-900 focus:ring-1 focus:ring-stone-900 transition-colors"
                 />
               </div>
             </div>
 
-            {/* Password */}
-            <div>
-              <label className="block text-sm font-medium text-slate-300 mb-1.5">Password</label>
-              <div className="relative">
-                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-                <input
-                  type={showPass ? 'text' : 'password'}
-                  value={form.password}
-                  onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
-                  required
-                  placeholder="Min. 8 characters"
-                  className="w-full pl-10 pr-10 py-2.5 bg-slate-800 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
-                />
-                <button type="button" onClick={() => setShowPass(p => !p)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors">
-                  {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
+            {/* Passwords */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                  Password
+                </label>
+                <div className="relative">
+                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-600" />
+                  <input
+                    type={showPass ? 'text' : 'password'}
+                    value={form.password}
+                    onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
+                    required
+                    placeholder="Min 8 chars"
+                    className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-lg text-sm text-stone-900 placeholder-stone-400 focus:bg-white focus:border-stone-900 focus:ring-1 focus:ring-stone-900 transition-colors"
+                  />
+                </div>
               </div>
-            </div>
-
-            {/* Confirm Password */}
-            <div>
-              <label className="block text-sm font-medium text-slate-300 mb-1.5">Confirm password</label>
-              <div className="relative">
-                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                  Confirm
+                </label>
                 <input
                   type={showPass ? 'text' : 'password'}
                   value={form.confirmPassword}
                   onChange={e => setForm(f => ({ ...f, confirmPassword: e.target.value }))}
                   required
-                  placeholder="••••••••"
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-800 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                  placeholder="Repeat"
+                  className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-lg text-sm text-stone-900 placeholder-stone-400 focus:bg-white focus:border-stone-900 focus:ring-1 focus:ring-stone-900 transition-colors"
                 />
               </div>
             </div>
 
+            {/* CTA */}
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full flex items-center justify-center gap-2 py-3 mt-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-sm transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed shadow-lg shadow-indigo-900/40"
+              className="w-full py-3 px-4 rounded-lg bg-orange-600 hover:bg-orange-700 active:bg-orange-800 text-white font-semibold text-sm transition-colors shadow-sm flex items-center justify-center gap-2 mt-3 cursor-pointer disabled:opacity-50"
             >
               {isLoading ? (
-                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <span>Registering...</span>
               ) : (
-                <>Create Account <ArrowRight className="w-4 h-4" /></>
+                <>
+                  <span>Create Account</span>
+                  <ArrowRight className="w-4 h-4" />
+                </>
               )}
             </button>
           </form>
-        </div>
 
-        <p className="text-center text-slate-400 text-sm mt-6">
-          Already have an account?{' '}
-          <Link to="/login" className="text-indigo-400 hover:text-indigo-300 font-medium transition-colors">
-            Sign in
-          </Link>
-        </p>
+          {/* Quick Switch */}
+          <div className="mt-6 pt-5 border-t border-stone-100 text-center">
+            <p className="text-xs text-stone-700">
+              Already have an account?{' '}
+              <Link to="/login" className="font-semibold text-orange-600 hover:text-orange-700">
+                Sign in here
+              </Link>
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );

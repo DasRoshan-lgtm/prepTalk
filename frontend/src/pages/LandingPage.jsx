@@ -1,123 +1,80 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  ChevronRight,
-  Sparkles,
-  GraduationCap,
-  Download,
-  Laptop,
-  BarChart3,
-  Users,
-  BookOpen,
   ArrowRight,
-  CheckCircle2,
-  Layers,
   Clock,
-  Compass,
-  FileText,
-  ShieldCheck,
-  Star,
-  LogIn,
-  UserPlus
+  ChevronRight
 } from 'lucide-react';
 import booksCollageHeroImg from '../assets/books_collage_hero.jpg';
 import futureLearningImg from '../assets/future_learning_paths.jpg';
 import interactiveLearningImg from '../assets/interactive_learning.jpg';
 
-// Trending curriculums (Inspiration Image 1: Numbered 1-6)
-const trendingCourses = [
+// Core curriculum pathways
+const featuredCurriculums = [
   {
-    number: '1',
-    title: 'Soft Computing & CI',
-    category: 'MCA & B.Tech',
-    subtopics: 'Evolution of computing, Fuzzy constructs, CI, ML basics',
-    tag: '#1 Most Planned',
-    gradient: 'from-indigo-600/40 via-blue-900/30 to-slate-900',
-    accent: 'border-indigo-500/50',
-    weeks: '6 Weeks',
+    code: 'CS-401',
+    title: 'Advanced Data Structures & Algorithms',
+    category: 'Computer Science',
+    duration: '8 Weeks',
+    modules: 'Graph Traversals, Dynamic Programming, Balanced Trees',
+    focus: 'Core Foundation'
   },
   {
-    number: '2',
-    title: 'Advanced Data Structures',
-    category: 'BCA & B.Tech',
-    subtopics: 'Graph traversals, Dynamic programming, Segment trees',
-    tag: 'Trending Core',
-    gradient: 'from-cyan-600/40 via-blue-900/30 to-slate-900',
-    accent: 'border-cyan-500/50',
-    weeks: '8 Weeks',
+    code: 'CI-602',
+    title: 'Computational Intelligence & Soft Computing',
+    category: 'AI & Data Systems',
+    duration: '6 Weeks',
+    modules: 'Fuzzy Systems, Genetic Optimization, Neural Models',
+    focus: 'Applied AI'
   },
   {
-    number: '3',
-    title: 'Distributed Systems',
-    category: 'MCA & M.Tech',
-    subtopics: 'Concurrency models, Raft consensus, Microservices',
-    tag: 'Industry Pick',
-    gradient: 'from-purple-600/40 via-indigo-900/30 to-slate-900',
-    accent: 'border-purple-500/50',
-    weeks: '5 Weeks',
+    code: 'DS-503',
+    title: 'Distributed Systems & Consensus',
+    category: 'Systems Architecture',
+    duration: '6 Weeks',
+    modules: 'Raft Protocol, Fault Tolerance, Partitioning',
+    focus: 'Architecture'
   },
   {
-    number: '4',
-    title: 'Computational Intelligence',
-    category: 'B.Tech AI & Data Science',
-    subtopics: 'Neural networks, Genetic algorithms, Swarm optimization',
-    tag: 'AI Frontier',
-    gradient: 'from-rose-600/40 via-purple-900/30 to-slate-900',
-    accent: 'border-rose-500/50',
-    weeks: '7 Weeks',
-  },
-  {
-    number: '5',
-    title: 'Database Internals & SQL',
-    category: 'MCA & BCA',
-    subtopics: 'B+ Trees, Query optimization, ACID, Distributed sharding',
-    tag: 'High Velocity',
-    gradient: 'from-amber-600/40 via-orange-900/30 to-slate-900',
-    accent: 'border-amber-500/50',
-    weeks: '6 Weeks',
-  },
-  {
-    number: '6',
-    title: 'Cloud Native Computing',
-    category: 'All Degrees',
-    subtopics: 'Containers, Kubernetes orchestration, Serverless design',
-    tag: 'DevOps Track',
-    gradient: 'from-emerald-600/40 via-teal-900/30 to-slate-900',
-    accent: 'border-emerald-500/50',
-    weeks: '4 Weeks',
-  },
+    code: 'DB-404',
+    title: 'Database Internals & Storage Engines',
+    category: 'Data Engineering',
+    duration: '5 Weeks',
+    modules: 'B+ Tree Page Management, ACID Logging, Query Execution',
+    focus: 'Systems'
+  }
 ];
 
-// 4 Small Feature Cards with Slogans (Inspiration Image 1: "More reasons to join")
-const reasonsToJoin = [
+// Product pillars (Clean 4-column layout with genuine product value)
+const productFeatures = [
   {
-    slogan: 'Enjoy on your TV and screens',
-    heading: 'Study across all your screens',
-    description: 'Seamlessly resume your study timetable on desktop, tablet, or phone with real-time progress syncing and instant cloud backup.',
-    icon: Laptop,
-    badge: 'Multi-Device',
+    index: '01',
+    title: 'Syllabus Decomposition',
+    tagline: 'Document to structured units',
+    description: 'Upload standard academic syllabi in PDF, DOCX, or text format. The parser identifies modules, extracts individual topics, and estimates realistic study minutes without hallucinations.',
+    highlight: 'Deterministic Parsing'
   },
   {
-    slogan: 'Download your shows to watch offline',
-    heading: 'Download plans to study offline',
-    description: 'Save your personalized study schedules and curriculum assignment guidelines directly to your device so you always have material ready to revise.',
-    icon: Download,
-    badge: 'Offline Mode',
+    index: '02',
+    title: 'Adaptive Calendar Engine',
+    tagline: 'Balanced daily study allocations',
+    description: 'Generates a day-by-day timetable tailored to your target exam date. Hours are distributed evenly across your preferred days to prevent last-minute cramming or schedule collisions.',
+    highlight: 'Workload Leveling'
   },
   {
-    slogan: 'Watch everywhere you go',
-    heading: 'Real-time AI diagnostics & progress',
-    description: 'Accurately track material covered on the left versus pending topics on the right, calculate completion velocity, and practice focused tests.',
-    icon: BarChart3,
-    badge: 'Deep Analytics',
+    index: '03',
+    title: 'Automated Rollover',
+    tagline: 'No missed topics left behind',
+    description: 'If daily life interferes and assigned study topics remain incomplete, our scheduler automatically moves pending tasks to the next available slot without stacking or overload.',
+    highlight: 'Continuity Safeguard'
   },
   {
-    slogan: 'Create profiles for your peers',
-    heading: 'Dynamic classroom collaboration',
-    description: 'Join dynamic classes with instant notification codes (MCA, BCA, B.Tech), view homework questions online, and collaborate in real-time group discussions.',
-    icon: Users,
-    badge: 'Collaborative',
-  },
+    index: '04',
+    title: 'Classroom Synchronization',
+    tagline: 'Unified student & teacher portal',
+    description: 'Educators publish approved course outlines via unique classroom codes. Joined students instantly receive calibrated study plans directly within their personal calendars.',
+    highlight: 'Real-Time Sync'
+  }
 ];
 
 export default function LandingPage() {
@@ -125,441 +82,396 @@ export default function LandingPage() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-[#030712] text-white selection:bg-indigo-600 selection:text-white font-sans antialiased overflow-x-hidden">
-      {/* Dynamic Ambient Background Glows */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[650px] bg-gradient-to-b from-blue-700/20 via-indigo-900/15 to-transparent blur-[140px]" />
-        <div className="absolute top-[35%] -left-[200px] w-[600px] h-[600px] bg-indigo-900/10 blur-[130px]" />
-        <div className="absolute top-[65%] -right-[200px] w-[600px] h-[600px] bg-blue-950/15 blur-[130px]" />
-      </div>
-
-      {/* Navigation Header */}
-      <nav className="fixed top-0 inset-x-0 z-50 border-b border-white/10 backdrop-blur-xl bg-[#030712]/80">
-        <div className="max-w-7xl mx-auto px-6 h-18 flex items-center justify-between">
-          {/* Brand Logo (Modern Academic Glyph, No Robots) */}
+    <div className="min-h-screen bg-[#FAF8F5] text-stone-900 font-sans antialiased selection:bg-[#F45A0A] selection:text-white">
+      {/* 
+        NAVBAR: Substantial, Solid Black (#0A0A0A) Background, 
+        Increased Vertical Padding (+4px top & bottom), Contrasting Light Text, 
+        Subtle Orange Hover States, Preserved Program Dropdown & Actions
+      */}
+      <header className="sticky top-0 z-50 bg-[#0A0A0A] border-b border-stone-800 transition-colors shadow-sm">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 py-5 sm:py-6 flex items-center justify-between">
+          {/* Logo & Identity */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 via-blue-600 to-indigo-800 flex items-center justify-center shadow-lg shadow-indigo-600/30 group-hover:scale-105 transition-transform">
-              <GraduationCap className="w-5 h-5 text-white" />
+            <div className="w-9 h-9 rounded-md bg-[#161616] border border-stone-700 text-white flex items-center justify-center font-black text-sm tracking-widest shadow-xs">
+              <span className="text-[#F45A0A] font-serif text-lg font-bold">P</span>
             </div>
-            <div>
-              <span className="font-black text-xl tracking-tight text-white flex items-center gap-1.5">
+            <div className="flex flex-col">
+              <span className="font-extrabold text-base tracking-tight text-white leading-none group-hover:text-[#F45A0A] transition-colors">
                 PREPTALK
-                <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-indigo-600/30 text-indigo-400 border border-indigo-500/30 uppercase tracking-widest">
-                  Planner
-                </span>
+              </span>
+              <span className="text-[10px] tracking-wider text-stone-400 font-medium uppercase mt-0.5">
+                Curriculum Planner
               </span>
             </div>
           </Link>
 
-          {/* Quick Degree Indicator & Sign In / Register */}
-          <div className="flex items-center gap-4">
-            <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-xs text-slate-300">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Target:</span>
+          {/* Navigation Links - Solid Black Theme with Contrasting Text & Subtle Orange Hover */}
+          <nav className="hidden md:flex items-center gap-8 lg:gap-10 text-sm font-medium text-stone-300">
+            <a href="#features" className="hover:text-[#F45A0A] transition-colors">Architecture</a>
+            <a href="#curriculum" className="hover:text-[#F45A0A] transition-colors">Curriculums</a>
+            <a href="#workflow" className="hover:text-[#F45A0A] transition-colors">Methodology</a>
+            <Link to="/classroom" className="hover:text-[#F45A0A] transition-colors">Classrooms</Link>
+          </nav>
+
+          {/* Actions & Target Program Selector */}
+          <div className="flex items-center gap-3 sm:gap-4">
+            <div className="hidden lg:flex items-center gap-2 px-3 py-2 rounded-md border border-stone-700 bg-[#161616] text-xs text-stone-300 shadow-xs">
+              <span className="text-stone-400 font-medium">Program:</span>
               <select
                 value={selectedDegree}
                 onChange={(e) => setSelectedDegree(e.target.value)}
-                className="bg-transparent text-white font-bold outline-none cursor-pointer"
+                className="bg-transparent text-white font-semibold outline-none cursor-pointer focus:text-[#F45A0A]"
+                aria-label="Target Degree Program"
               >
-                <option value="MCA" className="bg-slate-900">MCA</option>
-                <option value="BCA" className="bg-slate-900">BCA</option>
-                <option value="B.TECH" className="bg-slate-900">B.TECH</option>
-                <option value="M.TECH" className="bg-slate-900">M.TECH</option>
+                <option value="MCA" className="bg-[#161616] text-white">MCA</option>
+                <option value="BCA" className="bg-[#161616] text-white">BCA</option>
+                <option value="B.TECH" className="bg-[#161616] text-white">B.Tech CS</option>
+                <option value="M.TECH" className="bg-[#161616] text-white">M.Tech</option>
               </select>
             </div>
 
             <Link
               to="/login"
-              className="text-sm font-semibold text-slate-300 hover:text-white px-4 py-2 rounded-xl transition-colors hover:bg-white/5"
+              className="text-sm font-semibold text-stone-300 hover:text-white px-3.5 py-2 transition-colors"
             >
-              Log In
+              Sign In
             </Link>
 
             <Link
               to="/register"
-              className="text-sm font-bold px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-indigo-600 hover:from-red-500 hover:to-indigo-500 text-white transition-all shadow-lg shadow-red-900/30 hover:scale-105"
+              className="text-sm font-semibold px-[17px] py-2.5 rounded-md bg-[#F45A0A] hover:bg-[#DC4E06] active:bg-[#B83E02] text-white transition-colors duration-150 shadow-xs"
             >
-              Sign Up
+              Get Started
             </Link>
           </div>
         </div>
-      </nav>
+      </header>
 
-      {/* HERO SECTION WITH DENSE BOOKS COLLAGE BACKGROUND */}
-      <section className="relative z-10 min-h-[92vh] pt-32 pb-24 px-6 flex items-center justify-center overflow-hidden">
-        {/* Large, high-quality background image: dense collage / pile of books */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src={booksCollageHeroImg}
-            alt="Dense collage and pile of academic books in library"
-            className="w-full h-full object-cover object-center filter brightness-[0.38] contrast-[1.12] saturate-[0.95]"
-          />
-          {/* Readability & Contrast Filters */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#030712]/90 via-[#030712]/75 to-[#030712]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-[#030712]/40 to-[#030712]/95 pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f293715_1px,transparent_1px),linear-gradient(to_bottom,#1f293715_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none opacity-40" />
-        </div>
+      {/* 
+        HERO SECTION: Left-Aligned Editorial Layout
+        - Pill/badge above headline strictly removed.
+        - Not centered: Strong left-aligned typography, clear description, clean CTAs.
+        - Naturally embedded book composition on the right: No artificial card boundaries, 
+          no borders, no floating badges, no overlay card widgets. 
+          Blends organically with the warm off-white canvas.
+      */}
+      <section className="relative pt-14 pb-20 md:py-24 px-6 sm:px-8 max-w-7xl mx-auto border-b border-stone-200/80">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left Column: Headline, Purpose, Left-Aligned Actions */}
+          <div className="lg:col-span-7 space-y-7 text-left">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#0A0A0A] tracking-tight leading-[1.08]">
+              Your syllabus, systematically decomposed and mastered.
+            </h1>
 
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-indigo-400/30 bg-indigo-950/60 backdrop-blur-md text-indigo-300 text-xs font-bold uppercase tracking-wider mb-8 shadow-xl">
-            <Sparkles className="w-4 h-4 text-indigo-400 animate-pulse" />
-            AI-Driven Curriculum Planner & Classroom Hub
+            <p className="text-lg md:text-xl text-stone-600 leading-relaxed max-w-2xl font-normal">
+              PREPTALK transforms unstructured university syllabi into disciplined, day-by-day study calendars. Built for students and educators who prioritize focus over chaotic revision.
+            </p>
+
+            {/* CTAs - Solid Orange (#F45A0A) & Crisp Contrast */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+              <Link
+                to="/register"
+                className="px-6 py-3.5 rounded-md bg-[#F45A0A] hover:bg-[#DC4E06] active:bg-[#B83E02] text-white font-semibold text-sm tracking-tight flex items-center justify-center gap-2 transition-colors shadow-sm"
+              >
+                <span>Upload Syllabus & Build Plan</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+
+              <Link
+                to="/login"
+                className="px-6 py-3.5 rounded-md bg-white hover:bg-stone-100 border border-stone-300 text-stone-900 font-semibold text-sm tracking-tight flex items-center justify-center transition-colors"
+              >
+                <span>Open Student Dashboard</span>
+              </Link>
+            </div>
+
+            {/* Editorial Fact Sheet (No floating badges, clean baseline markers) */}
+            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-stone-200 text-left">
+              <div>
+                <p className="text-2xl font-black text-[#0A0A0A] tracking-tight">Zero Overload</p>
+                <p className="text-xs text-stone-600 mt-1">Autonomous rollover into next free calendar days.</p>
+              </div>
+              <div>
+                <p className="text-2xl font-black text-[#0A0A0A] tracking-tight">Verified OCR</p>
+                <p className="text-xs text-stone-600 mt-1">Academic guardrails reject unreadable or non-syllabus files.</p>
+              </div>
+              <div>
+                <p className="text-2xl font-black text-[#0A0A0A] tracking-tight">Classroom Sync</p>
+                <p className="text-xs text-stone-600 mt-1">Teacher outlines deploy directly to student timelines.</p>
+              </div>
+            </div>
           </div>
 
-          {/* Main Hero Headline */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[1.08] mb-6 drop-shadow-2xl">
-            So much to learn,{' '}
-            <span className="bg-gradient-to-r from-blue-400 via-indigo-300 to-rose-400 bg-clip-text text-transparent">
-              matched to you
-            </span>
-          </h1>
-
-          {/* Subtitle */}
-          <p className="text-lg sm:text-xl font-medium text-slate-200 max-w-2xl mx-auto mb-3 drop-shadow-md">
-            Adaptive study timetables tailored for MCA, BCA, B.Tech, and university exams.
-          </p>
-          <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-10 drop-shadow">
-            Experience intelligent syllabus decomposition, teacher assignment controls, and classroom group discussions.
-          </p>
-
-          {/* "GET STARTED" ACTION SECTION: Dual Stylized Action Buttons */}
-          <div className="max-w-xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-            {/* 1. LOGIN Button: Sleek blue-to-purple gradient/color theme */}
-            <Link
-              to="/login"
-              id="hero-login-button"
-              className="w-full sm:w-auto min-w-[210px] px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:via-indigo-500 hover:to-purple-500 text-white font-black text-base uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-2xl shadow-indigo-600/40 hover:shadow-indigo-600/60 hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 border border-white/20 group cursor-pointer"
-            >
-              <LogIn className="w-5 h-5 group-hover:-translate-x-0.5 transition-transform" />
-              <span>LOG IN</span>
-            </Link>
-
-            {/* 2. SIGN IN Button: Deep blue-black gradient fill with a distinct red border */}
-            <Link
-              to="/register"
-              id="hero-signin-button"
-              className="w-full sm:w-auto min-w-[210px] px-8 py-4 rounded-2xl bg-gradient-to-r from-[#030712] via-[#0a1128] to-[#030712] hover:from-[#0a1435] hover:via-[#111e47] hover:to-[#0a1435] text-white font-black text-base uppercase tracking-wider flex items-center justify-center gap-2.5 border-2 border-red-500 hover:border-red-400 shadow-2xl shadow-red-950/70 hover:shadow-[0_0_25px_rgba(239,68,68,0.5)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 group cursor-pointer"
-            >
-              <UserPlus className="w-5 h-5 text-red-400 group-hover:scale-110 transition-transform" />
-              <span>SIGN UP</span>
-            </Link>
-          </div>
-
-          {/* Micro trust proofs */}
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-10 text-xs font-semibold text-slate-300/90">
-            <span className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Dynamic Syllabus Breakdown
-            </span>
-            <span className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Dedicated Teacher Portal
-            </span>
-            <span className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Classroom Group Chat
-            </span>
+          {/* 
+            Right Column: Naturally Embedded Book Composition
+            - Sits directly in the layout without obvious card boundaries or borders.
+            - Warm lighting and wooden desk tones blend seamlessly with the warm off-white background.
+            - No artificial overlay text boxes or floating labels.
+            - Professional art-directed photograph presentation.
+          */}
+          <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end">
+            <div className="w-full max-w-[520px] relative">
+              <img
+                src={booksCollageHeroImg}
+                alt="Hardcover academic curriculum textbooks and notes on a warm wooden study desk"
+                className="w-full h-[380px] sm:h-[460px] md:h-[490px] object-cover object-center rounded-2xl shadow-[0_16px_40px_-16px_rgba(0,0,0,0.12)] filter contrast-[1.02] saturate-[0.98]"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* TRENDING CURRICULUMS SECTION (Faithfully Inspired by Netflix Numbered 1-6 in Inspo Image 1) */}
-      <section className="relative z-10 py-16 px-6 max-w-7xl mx-auto">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-2">
-              Trending Now
+      {/* CORE ARCHITECTURE: Clean 4-Column Desktop Grid with Genuine Product Features */}
+      <section id="features" className="py-20 px-6 sm:px-8 max-w-7xl mx-auto border-b border-stone-200/80">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 text-left">
+          <div className="max-w-xl">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#F45A0A] block mb-2">
+              Core Capabilities
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-[#0A0A0A] tracking-tight">
+              Engineered for academic discipline.
             </h2>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              Top requested syllabus paths deconstructed into day-by-day study milestones.
-            </p>
           </div>
-
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
-            <span className="px-3 py-1 rounded-full bg-white/10 text-white font-bold cursor-pointer hover:bg-white/20 transition-colors">
-              All Courses
-            </span>
-            <span className="px-3 py-1 rounded-full bg-white/5 text-slate-400 font-semibold cursor-pointer hover:bg-white/10 transition-colors">
-              MCA & BCA
-            </span>
-            <span className="px-3 py-1 rounded-full bg-white/5 text-slate-400 font-semibold cursor-pointer hover:bg-white/10 transition-colors">
-              B.Tech CS
-            </span>
-          </div>
+          <p className="text-sm text-stone-600 max-w-md leading-relaxed">
+            PREPTALK avoids vanity metrics and generic gamification. Every module is tailored to preserve schedule continuity and reduce cognitive fatigue.
+          </p>
         </div>
 
-        {/* 1-6 Numbered Cards Grid (Matching Inspo Image 1 Overlapping Big Outline Numbers) */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
-          {trendingCourses.map((course) => (
+        {/* The Clean 4-Column Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+          {productFeatures.map((feat) => (
             <div
-              key={course.number}
-              onClick={() => navigate('/syllabus')}
-              className="group relative cursor-pointer select-none transition-all duration-300 hover:-translate-y-2"
+              key={feat.index}
+              className="p-7 rounded-xl bg-white border border-stone-200/90 hover:border-stone-400 transition-all duration-200 flex flex-col justify-between group shadow-subtle hover:shadow-card"
             >
-              {/* Card Container */}
-              <div
-                className={`relative h-64 sm:h-72 rounded-2xl overflow-hidden border border-white/10 ${course.accent} bg-gradient-to-b ${course.gradient} p-4 flex flex-col justify-between shadow-xl transition-all duration-300 group-hover:shadow-2xl group-hover:border-white/30`}
-              >
-                {/* Top Badge */}
-                <div className="flex items-center justify-between z-10">
-                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-black/60 border border-white/10 text-slate-200">
-                    {course.category}
+              <div>
+                <div className="flex items-center justify-between mb-6 pb-4 border-b border-stone-100">
+                  <span className="font-mono text-sm font-bold text-stone-500 group-hover:text-[#F45A0A] transition-colors">
+                    {feat.index}
                   </span>
-                  <span className="text-[10px] font-bold text-slate-300 flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-indigo-400" /> {course.weeks}
+                  <span className="text-[11px] font-semibold text-stone-600 tracking-wide">
+                    {feat.highlight}
                   </span>
                 </div>
 
-                {/* Sub-topics abstract visual lines */}
-                <div className="space-y-1.5 py-4 z-10 opacity-70 group-hover:opacity-100 transition-opacity">
-                  <div className="w-12 h-1 bg-white/40 rounded-full" />
-                  <div className="w-20 h-1 bg-white/20 rounded-full" />
-                  <div className="w-8 h-1 bg-white/30 rounded-full" />
-                </div>
+                <h3 className="text-lg font-bold text-stone-900 leading-snug mb-1">
+                  {feat.title}
+                </h3>
+                <p className="text-xs font-medium text-[#F45A0A] mb-3">
+                  {feat.tagline}
+                </p>
+                <p className="text-xs text-stone-600 leading-relaxed">
+                  {feat.description}
+                </p>
+              </div>
 
-                {/* Bottom Content Area */}
-                <div className="z-10 pl-6 sm:pl-8">
-                  <span className="inline-block text-[10px] font-extrabold text-indigo-300 uppercase tracking-wider mb-1">
-                    {course.tag}
-                  </span>
-                  <h3 className="font-black text-sm text-white leading-tight line-clamp-2">
-                    {course.title}
-                  </h3>
-                  <p className="text-[11px] text-slate-300 mt-1 line-clamp-2 leading-relaxed">
-                    {course.subtopics}
-                  </p>
-                </div>
-
-                {/* GIANT HOLLOW OUTLINED NUMBER OVERLAPPING CARD (Netflix Inspo Image 1 Style) */}
-                <div className="absolute -bottom-2 -left-2 z-20 pointer-events-none select-none">
-                  <span
-                    className="text-7xl sm:text-8xl font-black text-black leading-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]"
-                    style={{
-                      WebkitTextStroke: '2.5px rgba(255, 255, 255, 0.95)',
-                      fontFamily: 'system-ui, -apple-system, sans-serif'
-                    }}
-                  >
-                    {course.number}
-                  </span>
-                </div>
-
-                {/* Inner Hover Glow */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-90 transition-opacity pointer-events-none" />
+              <div className="pt-6 mt-6 border-t border-stone-100 flex items-center justify-between text-xs font-semibold text-stone-800 group-hover:text-[#F45A0A] transition-colors">
+                <span>View specification</span>
+                <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* MORE REASONS TO JOIN SECTION (Faithfully Inspired by 4 Feature Cards with Slogans in Inspo Image 1) */}
-      <section className="relative z-10 py-16 px-6 max-w-7xl mx-auto">
-        <div className="mb-8">
-          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-            More reasons to join
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            Engineered specifically for academic excellence, timetable consistency, and classroom integration.
-          </p>
-        </div>
-
-        {/* 4 Feature Cards Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {reasonsToJoin.map((card, idx) => {
-            const IconComponent = card.icon;
-            return (
-              <div
-                key={idx}
-                className="relative rounded-3xl p-6 bg-gradient-to-b from-[#111827] via-[#0b1120] to-[#060b18] border border-white/10 hover:border-indigo-500/40 transition-all duration-300 flex flex-col justify-between group shadow-xl hover:shadow-indigo-950/40"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-lg bg-indigo-950/80 text-indigo-300 border border-indigo-800/40">
-                      {card.badge}
-                    </span>
-                    <div className="w-10 h-10 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
-                      <IconComponent className="w-5 h-5" />
-                    </div>
-                  </div>
-
-                  <h3 className="text-base font-black text-white leading-snug mb-2">
-                    {card.heading}
-                  </h3>
-                  <p className="text-xs font-semibold text-indigo-400 mb-2.5 italic">
-                    "{card.slogan}"
-                  </p>
-                  <p className="text-xs text-slate-400 leading-relaxed">
-                    {card.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-bold text-slate-400 group-hover:text-indigo-400 transition-colors">
-                  <span>Explore feature</span>
-                  <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* AI-GENERATED FUTURE LEARNING PATHS & INTERACTIVE LESSONS SHOWCASE (Inspiration Image 3 + User Requirement) */}
-      <section className="relative z-10 py-16 px-6 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/30 bg-indigo-950/50 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-            Next-Gen Technology Showcase
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-            Future Learning Paths & Dynamic Interfaces
-          </h2>
-          <p className="text-slate-400 text-sm sm:text-base mt-2">
-            Experience AI-generated web interfaces showcasing intelligent syllabus decomposition, autonomous revision schedules, and interactive study paths.
-          </p>
-        </div>
-
-        {/* 2 Flagship Showcase Cards */}
-        <div className="grid lg:grid-cols-12 gap-8 items-stretch">
-          {/* Card 1: 3D Interactive Lessons Card (Direct recreation of Inspo Image 3) */}
-          <div className="lg:col-span-6 rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#1e1b4b] via-[#2e1065] to-[#0f172a] border border-purple-500/30 shadow-2xl relative overflow-hidden flex flex-col justify-between">
-            {/* Top Header */}
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-                Learn
-              </h3>
-              <span className="px-3 py-1 rounded-full bg-purple-900/60 border border-purple-500/40 text-purple-300 text-xs font-extrabold uppercase">
-                3D Claymorphic
-              </span>
-            </div>
-
-            {/* Generated 3D Asset Image (Matching Inspo Image 3) */}
-            <div className="relative my-4 rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-purple-950/40 group">
-              <img
-                src={interactiveLearningImg}
-                alt="Interactive Lessons 3D Asset"
-                className="w-full h-64 sm:h-72 object-cover rounded-2xl transform group-hover:scale-102 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
-            </div>
-
-            {/* Floating Feature Box (Direct Inspo Image 3 Component) */}
-            <div className="rounded-2xl p-5 bg-[#0b0f19]/90 border border-white/10 backdrop-blur-md shadow-xl mt-3">
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="text-[10px] font-black uppercase tracking-widest text-purple-400">
-                  FEATURE
-                </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
-                <span className="text-[10px] text-slate-400 font-semibold">Self-Paced Active Recall</span>
-              </div>
-              <h4 className="text-lg font-black text-white mb-2">
-                Interactive Lessons
-              </h4>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Engage in interactive lessons that make learning enjoyable and effective. Through quizzes, activities, and practical examples, you can grasp concepts more thoroughly and retain information longer.
-              </p>
-            </div>
-          </div>
-
-          {/* Card 2: Futuristic AI Learning Roadmap UI */}
-          <div className="lg:col-span-6 rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#0c1838] via-[#081226] to-[#040814] border border-blue-500/30 shadow-2xl relative overflow-hidden flex flex-col justify-between">
-            {/* Top Header */}
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-2">
-                <Compass className="w-6 h-6 text-cyan-400" />
-                Future Learning Paths
-              </h3>
-              <span className="px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-xs font-extrabold uppercase">
-                Neural Roadmap
-              </span>
-            </div>
-
-            {/* Futuristic Learning Paths Image Preview */}
-            <div className="relative my-4 rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-blue-950/40 group">
-              <img
-                src={futureLearningImg}
-                alt="AI Future Learning Paths Interface"
-                className="w-full h-64 sm:h-72 object-cover rounded-2xl transform group-hover:scale-102 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
-            </div>
-
-            {/* Neural Syllabus Decomposition Box */}
-            <div className="rounded-2xl p-5 bg-[#0b0f19]/90 border border-white/10 backdrop-blur-md shadow-xl mt-3">
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="text-[10px] font-black uppercase tracking-widest text-cyan-400">
-                  AI BREAKDOWN ENGINE
-                </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                <span className="text-[10px] text-slate-400 font-semibold">Sub-topic Retrieval</span>
-              </div>
-              <h4 className="text-lg font-black text-white mb-2">
-                Neural Curriculum Decomposition
-              </h4>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
-                Upload any syllabus document—e.g. <em>Soft Computing, Machine Learning, or DBMS</em>—and our engine dynamically breaks it down into sub-topics with study durations, next week planning, and progress tracking.
-              </p>
-
-              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/10">
-                <div className="text-[11px] text-slate-300 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>Sub-topic Tag Extraction</span>
-                </div>
-                <div className="text-[11px] text-slate-300 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>Next Week Schedule Jump</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CALL TO ACTION BANNER */}
-      <section className="relative z-10 py-20 px-6 max-w-5xl mx-auto">
-        <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-indigo-950 via-slate-900 to-blue-950 border border-indigo-500/30 text-center relative overflow-hidden shadow-2xl">
-          <div className="relative z-10 max-w-2xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">
-              Ready to master your syllabus?
-            </h2>
-            <p className="text-slate-300 text-sm sm:text-base mb-8">
-              Join students across MCA, BCA, and B.Tech who organize their exams and classroom assignments with PREPTALK.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                to="/register"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-indigo-600 hover:from-red-500 hover:to-indigo-500 text-white font-black text-base shadow-xl shadow-red-950/50 transition-all hover:scale-105"
-              >
-                Get Started Free
-              </Link>
-              <Link
-                to="/login"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-base transition-colors border border-white/10"
-              >
-                Sign In to Portal
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CLEAN FOOTER (Strictly no "Power by Gen AI" and no robots) */}
-      <footer className="relative z-10 border-t border-white/10 py-12 px-6 bg-[#02050c]">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center">
-              <GraduationCap className="w-4 h-4 text-white" />
-            </div>
-            <span className="font-extrabold text-base tracking-tight text-white">
-              PREPTALK AI Study Planner
+      {/* CURRICULUM ARCHITECTURE: Clean Editorial Cards */}
+      <section id="curriculum" className="py-20 px-6 sm:px-8 max-w-7xl mx-auto border-b border-stone-200/80">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 text-left">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#F45A0A] block mb-2">
+              Curriculum Blueprints
             </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-[#0A0A0A] tracking-tight">
+              Pre-structured academic pathways.
+            </h2>
+          </div>
+          <Link
+            to="/syllabus"
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#F45A0A] hover:text-[#DC4E06] transition-colors"
+          >
+            <span>Upload custom curriculum</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+          {featuredCurriculums.map((item) => (
+            <div
+              key={item.code}
+              onClick={() => navigate('/syllabus')}
+              className="p-6 rounded-xl bg-white border border-stone-200/90 hover:border-stone-900 transition-all duration-200 cursor-pointer flex flex-col justify-between shadow-subtle group"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-stone-100 text-stone-700 border border-stone-200">
+                    {item.code}
+                  </span>
+                  <span className="text-xs text-stone-600 font-medium flex items-center gap-1">
+                    <Clock className="w-3 h-3 text-stone-500" />
+                    {item.duration}
+                  </span>
+                </div>
+
+                <span className="text-[11px] font-bold text-[#F45A0A] uppercase tracking-wider">
+                  {item.category}
+                </span>
+                <h3 className="font-bold text-base text-stone-900 mt-1 leading-snug group-hover:text-black">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-stone-600 mt-2.5 leading-relaxed line-clamp-2">
+                  {item.modules}
+                </p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between">
+                <span className="text-[11px] font-semibold text-stone-600">
+                  {item.focus}
+                </span>
+                <span className="text-xs font-semibold text-stone-900 group-hover:text-[#F45A0A] flex items-center gap-1">
+                  Plan Track <ArrowRight className="w-3 h-3" />
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* METHODOLOGY & ART-DIRECTED SHOWCASE: Solid Deep Black (#0A0A0A) Canvas with Single Bright Orange Focus */}
+      <section id="workflow" className="py-20 px-6 sm:px-8 bg-[#0A0A0A] text-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-2xl text-left mb-14">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#F45A0A] block mb-2">
+              Methodology & Workflow
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+              From unparsed documents to actionable retention.
+            </h2>
+            <p className="text-stone-400 text-sm sm:text-base mt-2 leading-relaxed">
+              Experience an interface designed like high-end research software. Clean hierarchy, rigorous topic scheduling, and immediate classroom accountability.
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-xs text-slate-400">
-            <Link to="/syllabus" className="hover:text-white transition-colors">Syllabus Upload</Link>
-            <Link to="/classroom" className="hover:text-white transition-colors">Classrooms</Link>
-            <Link to="/analytics" className="hover:text-white transition-colors">Analytics</Link>
-            <Link to="/teacher" className="hover:text-white transition-colors">Educator Portal</Link>
+          {/* Asymmetrical 2-Column Showcase */}
+          <div className="grid lg:grid-cols-12 gap-8 items-stretch text-left">
+            {/* Visual Column 1 */}
+            <div className="lg:col-span-7 rounded-xl p-7 bg-[#141414] border border-stone-800 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#F45A0A]" />
+                    <h3 className="font-bold text-lg text-white">Sub-topic Extraction & Workload Leveling</h3>
+                  </div>
+                  <span className="font-mono text-xs text-stone-500">STAGE 01</span>
+                </div>
+
+                <div className="rounded-lg overflow-hidden border border-stone-800 my-4 bg-stone-900">
+                  <img
+                    src={futureLearningImg}
+                    alt="Curriculum Decomposition Timeline Preview"
+                    className="w-full h-64 object-cover object-center filter grayscale-[0.1] contrast-[1.05]"
+                  />
+                </div>
+
+                <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                  Raw syllabus entries are broken down into isolated concepts with allocated review durations. High-density topics are spread across multiple sessions to ensure retention.
+                </p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-stone-800/80 flex items-center justify-between text-xs text-stone-400">
+                <span>Verified OCR & Parser Guardrails</span>
+                <span className="text-[#F45A0A] font-semibold">Active in Engine</span>
+              </div>
+            </div>
+
+            {/* Visual Column 2 */}
+            <div className="lg:col-span-5 rounded-xl p-7 bg-[#141414] border border-stone-800 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#F45A0A]" />
+                    <h3 className="font-bold text-lg text-white">Active Recall & Verification</h3>
+                  </div>
+                  <span className="font-mono text-xs text-stone-500">STAGE 02</span>
+                </div>
+
+                <div className="rounded-lg overflow-hidden border border-stone-800 my-4 bg-stone-900">
+                  <img
+                    src={interactiveLearningImg}
+                    alt="Active Recall and Testing Dashboard Preview"
+                    className="w-full h-64 object-cover object-center filter grayscale-[0.1] contrast-[1.05]"
+                  />
+                </div>
+
+                <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                  Analytics views remain test-gated until mock assessments are completed, ensuring performance metrics reflect real demonstrated understanding rather than passive reading.
+                </p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-stone-800/80 flex items-center justify-between text-xs text-stone-400">
+                <span>Diagnostic Benchmarking</span>
+                <span className="text-[#F45A0A] font-semibold">Test-Gated Verification</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CALL TO ACTION: Classy, Grounded, Single Orange Focal Point */}
+      <section className="py-20 px-6 sm:px-8 max-w-5xl mx-auto text-left">
+        <div className="rounded-xl p-8 sm:p-12 bg-white border border-stone-300/80 shadow-subtle flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div className="max-w-xl space-y-2">
+            <span className="text-xs font-bold text-[#F45A0A] uppercase tracking-widest">
+              Immediate Setup
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0A0A0A] tracking-tight">
+              Ready to calibrate your semester schedule?
+            </h2>
+            <p className="text-stone-600 text-sm leading-relaxed">
+              Join university cohorts using PREPTALK to organize course assignments, daily study allocations, and educator syllabi.
+            </p>
           </div>
 
-          <p className="text-xs text-slate-500">
-            © {new Date().getFullYear()} PREPTALK. All rights reserved.
+          <div className="flex flex-col sm:flex-row items-center gap-3 flex-shrink-0">
+            <Link
+              to="/register"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-md bg-[#F45A0A] hover:bg-[#DC4E06] active:bg-[#B83E02] text-white font-semibold text-sm transition-colors text-center shadow-xs"
+            >
+              Get Started Free
+            </Link>
+            <Link
+              to="/login"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-md bg-stone-100 hover:bg-stone-200 text-stone-900 font-semibold text-sm transition-colors text-center border border-stone-200"
+            >
+              Sign In
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* REFINED EDITORIAL FOOTER */}
+      <footer className="border-t border-stone-200 py-12 px-6 sm:px-8 bg-white text-left">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <div className="w-7 h-7 rounded bg-[#0A0A0A] text-white flex items-center justify-center font-black text-xs">
+              <span className="text-[#F45A0A] font-serif">P</span>
+            </div>
+            <span className="font-extrabold text-sm tracking-tight text-[#0A0A0A]">
+              PREPTALK Study Engine
+            </span>
+            <span className="text-xs text-stone-500">· Academic Year 2026</span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-stone-600">
+            <Link to="/syllabus" className="hover:text-[#0A0A0A] transition-colors">Syllabus Upload</Link>
+            <Link to="/planner" className="hover:text-[#0A0A0A] transition-colors">Study Planner</Link>
+            <Link to="/classroom" className="hover:text-[#0A0A0A] transition-colors">Classrooms</Link>
+            <Link to="/mock-test" className="hover:text-[#0A0A0A] transition-colors">Mock Testing</Link>
+            <Link to="/analytics" className="hover:text-[#0A0A0A] transition-colors">Analytics</Link>
+            <Link to="/teacher" className="hover:text-[#0A0A0A] transition-colors">Educator Portal</Link>
+          </div>
+
+          <p className="text-xs text-stone-500">
+            © {new Date().getFullYear()} PREPTALK Platform. All rights reserved.
           </p>
         </div>
       </footer>

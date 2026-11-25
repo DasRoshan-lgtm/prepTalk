@@ -1,4 +1,5 @@
 import React from 'react';
+import { Award, GraduationCap } from 'lucide-react';
 
 const LEVEL_THRESHOLDS = [0, 500, 1200, 2500, 4500, 7000, 10000];
 function getLevel(xp) {
@@ -16,43 +17,48 @@ function xpToNextLevel(xp) {
 }
 
 export const ProgressHeader = ({ userName = 'Scholar', xp = 0, totalToday = 0, completedToday = 0 }) => {
-  const { percent, level, next } = xpToNextLevel(xp);
+  const { percent, level } = xpToNextLevel(xp);
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 p-6 md:p-8 text-white shadow-xl">
-      <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-20 pointer-events-none">
-        <div className="w-96 h-96 rounded-full bg-indigo-500 blur-3xl absolute -right-20 -top-20" />
-      </div>
-
-      <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6 z-10">
+    <div className="rounded-xl bg-[#121212] border border-[#27272A] p-6 md:p-8 text-white shadow-card text-left">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <span className="text-xs font-bold bg-white/15 px-3 py-1 rounded-full text-indigo-200 uppercase tracking-wider inline-block mb-3">
-            Academic Term 2026 · {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-          </span>
-          <h1 className="text-3xl md:text-4xl font-black tracking-tight leading-tight">
-            Welcome back, {userName.split(' ')[0]}!
+          <div className="flex items-center gap-2 mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
+            <span className="text-[11px] font-bold tracking-widest uppercase text-stone-400">
+              Academic Term 2026 · {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+            </span>
+          </div>
+          <h1 className="text-2xl md:text-3xl font-black tracking-tight leading-tight text-white">
+            Welcome back, {userName.split(' ')[0]}
           </h1>
-          <p className="text-indigo-200 mt-2 text-sm md:text-base max-w-md">
-            Stay on track with your adaptive timetable. Today you have{' '}
-            <span className="font-bold text-white">{totalToday} scheduled study topics</span>{' '}
-            ({completedToday} completed).
+          <p className="text-stone-300 mt-2 text-sm max-w-lg leading-relaxed">
+            Your daily study allocation is calibrated. Today you have{' '}
+            <span className="font-semibold text-white underline decoration-orange-500 underline-offset-4">
+              {totalToday} scheduled study topics
+            </span>{' '}
+            ({completedToday} marked complete).
           </p>
         </div>
 
-        <div className="flex items-center gap-4 bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-2xl shadow-lg">
-            🎓
+        {/* Level & XP Capsule */}
+        <div className="flex items-center gap-4 bg-[#18181B] border border-[#27272A] p-4 rounded-lg flex-shrink-0">
+          <div className="w-11 h-11 rounded-lg bg-orange-600 text-white flex items-center justify-center shadow-sm">
+            <GraduationCap className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs text-indigo-200 font-medium">Scholar Level {level}</p>
-            <p className="text-lg font-extrabold">{xp.toLocaleString()} XP</p>
-            <div className="w-28 h-1.5 rounded-full bg-white/20 mt-1">
+            <div className="flex items-center justify-between gap-4">
+              <span className="text-xs text-stone-400 uppercase tracking-wider font-semibold">Scholar Rank</span>
+              <span className="text-xs text-orange-400 font-bold">Lvl {level}</span>
+            </div>
+            <p className="text-base font-extrabold text-white mt-0.5">{xp.toLocaleString()} XP</p>
+            <div className="w-32 h-1 rounded-full bg-stone-800 mt-2 overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 transition-all duration-700"
+                className="h-full bg-orange-500 transition-all duration-500"
                 style={{ width: `${percent}%` }}
               />
             </div>
-            <p className="text-[10px] text-indigo-200/80 mt-1">{Math.round(percent)}% to Level {level + 1}</p>
+            <p className="text-[10px] text-stone-400 mt-1">{Math.round(percent)}% to Level {level + 1}</p>
           </div>
         </div>
       </div>

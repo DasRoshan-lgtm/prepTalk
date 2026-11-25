@@ -1,40 +1,26 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Zap, Flame, Trophy, BookOpen, CalendarDays, ClipboardList,
-  CheckCircle, Clock, ArrowRight, Sparkles, GraduationCap,
-  Bell, ChevronRight, Check, BarChart3, Layers, MessageSquare,
-  AlertTriangle, HelpCircle
+  Flame, Trophy, BookOpen, CalendarDays,
+  CheckCircle, ArrowRight,
+  ChevronRight, Check, BarChart3, MessageSquare,
+  AlertTriangle, GraduationCap, Clock, Zap
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore.js';
 import axiosClient from '../api/axiosClient.js';
+import ProgressHeader from '../components/dashboard/ProgressHeader.jsx';
 
-const LEVEL_THRESHOLDS = [0, 500, 1200, 2500, 4500, 7000, 10000];
-function getLevel(xp) {
-  let level = 1;
-  for (let i = 0; i < LEVEL_THRESHOLDS.length; i++) {
-    if (xp >= LEVEL_THRESHOLDS[i]) level = i + 1;
-  }
-  return level;
-}
-function xpToNextLevel(xp) {
-  const level = getLevel(xp);
-  const next = LEVEL_THRESHOLDS[level] || LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1];
-  const prev = LEVEL_THRESHOLDS[level - 1] || 0;
-  return { next, prev, percent: Math.min(((xp - prev) / (next - prev)) * 100, 100) };
-}
-
-function StatCard({ icon: Icon, label, value, sub, colorClass = "border-slate-200" }) {
+function StatCard({ icon: Icon, label, value, sub }) {
   return (
-    <div className={`p-5 rounded-3xl bg-white border ${colorClass} shadow-sm hover:shadow-md transition-all relative overflow-hidden`}>
+    <div className="p-5 rounded-xl bg-white border border-stone-200 shadow-subtle hover:border-stone-300 transition-all text-left">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">{label}</span>
-        <div className="w-9 h-9 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600">
-          <Icon className="w-4.5 h-4.5" />
+        <span className="text-[11px] font-bold text-stone-700 uppercase tracking-wider">{label}</span>
+        <div className="w-8 h-8 rounded-lg bg-stone-100 flex items-center justify-center text-stone-800">
+          <Icon className="w-4 h-4" />
         </div>
       </div>
-      <p className="text-3xl font-extrabold text-slate-900 tracking-tight">{value}</p>
-      {sub && <p className="text-xs text-slate-500 mt-1 font-medium">{sub}</p>}
+      <p className="text-2xl font-black text-stone-950 tracking-tight">{value}</p>
+      {sub && <p className="text-xs text-stone-700 mt-1 font-medium">{sub}</p>}
     </div>
   );
 }
@@ -61,35 +47,36 @@ function TodayTask({ task, onToggle }) {
 
   return (
     <div
-      className={`flex items-start gap-3 p-3.5 rounded-2xl transition-all border ${
+      className={`flex items-start gap-3 p-3.5 rounded-lg transition-all border text-left ${
         done
-          ? 'bg-slate-50/60 border-slate-200 opacity-60'
-          : 'bg-white border-slate-200 hover:border-indigo-200 hover:shadow-sm'
+          ? 'bg-stone-50 border-stone-200 opacity-60'
+          : 'bg-white border-stone-200 hover:border-stone-400 shadow-subtle'
       }`}
     >
       <button
         onClick={toggle}
         disabled={loading}
-        className={`mt-0.5 w-6 h-6 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-all ${
+        className={`mt-0.5 w-5 h-5 rounded border flex-shrink-0 flex items-center justify-center transition-colors cursor-pointer ${
           done
-            ? 'bg-emerald-500 border-emerald-500'
-            : 'border-slate-300 hover:border-indigo-500 hover:bg-indigo-50'
+            ? 'bg-stone-900 border-stone-900 text-white'
+            : 'border-stone-300 hover:border-orange-600 hover:bg-orange-50'
         }`}
+        aria-label="Toggle task completion"
       >
         {done && <Check className="w-3.5 h-3.5 text-white" />}
       </button>
 
       <div className="flex-1 min-w-0">
-        <p className={`text-sm font-bold ${done ? 'line-through text-slate-400' : 'text-slate-800'}`}>
+        <p className={`text-xs sm:text-sm font-bold ${done ? 'line-through text-stone-400' : 'text-stone-900'}`}>
           {task.topicName || task.title}
         </p>
-        <p className="text-xs text-slate-500 mt-0.5">
-          {task.subjectName || task.subject || 'General'} · {task.estimatedMinutes || 60} mins
+        <p className="text-[11px] text-stone-700 mt-0.5 font-medium">
+          {task.subjectName || task.subject || 'Core Subject'} · {task.estimatedMinutes || 60} mins review
         </p>
       </div>
 
       {!done && (
-        <span className="text-xs bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full font-bold flex-shrink-0">
+        <span className="text-[11px] bg-stone-100 text-stone-700 border border-stone-200 px-2 py-0.5 rounded font-mono font-bold flex-shrink-0">
           +50 XP
         </span>
       )}
@@ -107,8 +94,6 @@ export default function DashboardPage() {
 
   const xp = user?.gamification?.xp ?? 0;
   const streak = user?.gamification?.currentStreak ?? 0;
-  const level = getLevel(xp);
-  const { percent } = xpToNextLevel(xp);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -161,44 +146,14 @@ export default function DashboardPage() {
   const totalToday = todayTasks.length;
 
   return (
-    <div className="p-4 md:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
-      {/* HERO BANNER (Matching Screenshot 2026-09-19 090201.png) */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 p-6 md:p-8 text-white shadow-xl">
-        <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-20 pointer-events-none">
-          <div className="w-96 h-96 rounded-full bg-indigo-500 blur-3xl absolute -right-20 -top-20" />
-        </div>
-
-        <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6 z-10">
-          <div>
-            <span className="text-xs font-bold bg-white/15 px-3 py-1 rounded-full text-indigo-200 uppercase tracking-wider inline-block mb-3">
-              Academic Term 2026 · {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-            </span>
-            <h1 className="text-3xl md:text-4xl font-black tracking-tight leading-tight">
-              Welcome back, {user?.name?.split(' ')[0] || 'Scholar'}!
-            </h1>
-            <p className="text-indigo-200 mt-2 text-sm md:text-base max-w-md">
-              Always stay updated in your student portal. Today you have{' '}
-              <span className="font-bold text-white">{totalToday} scheduled study topics</span>.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-4 bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-2xl shadow-lg">
-              🎓
-            </div>
-            <div>
-              <p className="text-xs text-indigo-200 font-medium">Scholar Level {level}</p>
-              <p className="text-lg font-extrabold">{xp.toLocaleString()} XP</p>
-              <div className="w-28 h-1.5 rounded-full bg-white/20 mt-1">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-amber-400 to-yellow-300"
-                  style={{ width: `${percent}%` }}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div className="p-4 md:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto text-left">
+      {/* EDITORIAL PROGRESS BANNER */}
+      <ProgressHeader
+        userName={user?.name || 'Scholar'}
+        xp={xp}
+        totalToday={totalToday}
+        completedToday={completedToday}
+      />
 
       {/* STAT CARDS ROW */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -206,116 +161,112 @@ export default function DashboardPage() {
           icon={CalendarDays}
           label="Today's Topics"
           value={`${completedToday}/${totalToday}`}
-          sub={totalToday > 0 && completedToday === totalToday ? 'All completed! 🎉' : `${totalToday - completedToday} pending`}
-          colorClass="border-indigo-100"
+          sub={totalToday > 0 && completedToday === totalToday ? 'All tasks complete' : `${totalToday - completedToday} pending review`}
         />
         <StatCard
           icon={Flame}
           label="Active Streak"
           value={`${streak} Days`}
-          sub="Consistent daily learning"
-          colorClass="border-orange-100"
+          sub="Consistent active recall"
         />
         <StatCard
           icon={Zap}
-          label="XP Points"
+          label="Experience Points"
           value={xp.toLocaleString()}
-          sub={`Level ${level} Scholar`}
-          colorClass="border-amber-100"
+          sub="Verified study milestones"
         />
         <StatCard
           icon={BarChart3}
-          label="Recent Mock Score"
+          label="Recent Diagnostic"
           value={analytics?.recentScore !== undefined && analytics?.recentScore !== null ? `${analytics.recentScore}%` : 'N/A'}
-          sub={analytics?.totalTestsAttempted ? `${analytics.totalTestsAttempted} tests attempted` : 'Take your first test'}
-          colorClass="border-emerald-100"
+          sub={analytics?.totalTestsAttempted ? `${analytics.totalTestsAttempted} assessments completed` : 'Assessment pending'}
         />
       </div>
 
-      {/* WEAK TOPICS TARGETED LEARNING BANNER (Requirement 10) */}
+      {/* WEAK TOPICS TARGETED NOTICE */}
       {analytics?.weakTopics && analytics.weakTopics.length > 0 && (
-        <div className="p-4 rounded-3xl bg-amber-50 border border-amber-200/80 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div className="p-4 rounded-xl bg-orange-50/70 border border-orange-200 text-stone-900 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-700 flex-shrink-0">
-              <AlertTriangle className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-orange-600 text-white flex items-center justify-center flex-shrink-0">
+              <AlertTriangle className="w-4.5 h-4.5" />
             </div>
             <div>
-              <p className="text-xs font-bold text-amber-900">Recommended Focus Area</p>
-              <p className="text-xs text-amber-800 mt-0.5">
-                Low scoring detected in: <span className="font-bold">{analytics.weakTopics.join(', ')}</span>.
+              <p className="text-xs font-bold uppercase tracking-wider text-orange-950">Targeted Diagnostic Alert</p>
+              <p className="text-xs text-stone-700 mt-0.5">
+                Review recommended for lower scoring concepts: <span className="font-semibold text-stone-900">{analytics.weakTopics.join(', ')}</span>.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-shrink-0">
             <Link
               to="/ai-tutor"
               state={{ topic: analytics.weakTopics[0] }}
-              className="px-3 py-1.5 rounded-xl bg-amber-600 text-white font-bold text-xs hover:bg-amber-700 transition-colors shadow-sm"
+              className="px-3.5 py-1.5 rounded-lg bg-stone-950 text-white font-semibold text-xs hover:bg-orange-600 transition-colors shadow-sm"
             >
-              Ask AI Tutor
+              Consult AI Tutor
             </Link>
             <Link
               to="/mock-test"
-              className="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 font-bold text-xs hover:bg-amber-100 transition-colors"
+              className="px-3.5 py-1.5 rounded-lg bg-white border border-stone-300 text-stone-800 font-semibold text-xs hover:bg-stone-50 transition-colors"
             >
-              Retake Quiz
+              Retake Test
             </Link>
           </div>
         </div>
       )}
 
-      {/* QUICK ACCESS ACTION TILES (Requirement 10) */}
+      {/* QUICK ACCESS ACTION TILES */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <Link
           to="/mock-test"
-          className="p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm transition-all flex items-center gap-3 group"
+          className="p-4 rounded-xl bg-white border border-stone-200 hover:border-stone-400 transition-all flex items-center gap-3 group shadow-subtle"
         >
-          <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+          <div className="w-9 h-9 rounded-lg bg-stone-100 text-stone-900 flex items-center justify-center group-hover:bg-stone-950 group-hover:text-white transition-colors">
             <BookOpen className="w-4.5 h-4.5" />
           </div>
           <div>
-            <p className="text-xs font-bold text-slate-800">Mock Test Studio</p>
-            <p className="text-[10px] text-slate-400">Generate Gemini Quiz</p>
+            <p className="text-xs font-bold text-stone-900">Mock Assessments</p>
+            <p className="text-[10px] text-stone-700">Diagnostic Testing</p>
           </div>
         </Link>
 
         <Link
           to="/ai-tutor"
-          className="p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm transition-all flex items-center gap-3 group"
+          className="p-4 rounded-xl bg-white border border-stone-200 hover:border-stone-400 transition-all flex items-center gap-3 group shadow-subtle"
         >
-          <div className="w-9 h-9 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center group-hover:bg-violet-600 group-hover:text-white transition-colors">
-            <Sparkles className="w-4.5 h-4.5" />
+          <div className="w-9 h-9 rounded-lg bg-stone-100 text-stone-900 flex items-center justify-center group-hover:bg-stone-950 group-hover:text-white transition-colors">
+            <MessageSquare className="w-4.5 h-4.5" />
           </div>
           <div>
-            <p className="text-xs font-bold text-slate-800">AI Tutor</p>
-            <p className="text-[10px] text-slate-400">Doubt Clearance</p>
+            <p className="text-xs font-bold text-stone-900">Socratic Tutor</p>
+            <p className="text-[10px] text-stone-700">Active Recall Engine</p>
           </div>
         </Link>
 
         <Link
           to="/analytics"
-          className="p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm transition-all flex items-center gap-3 group"
+          className="p-4 rounded-xl bg-white border border-stone-200 hover:border-stone-400 transition-all flex items-center gap-3 group shadow-subtle"
         >
-          <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+          <div className="w-9 h-9 rounded-lg bg-stone-100 text-stone-900 flex items-center justify-center group-hover:bg-stone-950 group-hover:text-white transition-colors">
             <BarChart3 className="w-4.5 h-4.5" />
           </div>
           <div>
-            <p className="text-xs font-bold text-slate-800">Analytics</p>
-            <p className="text-[10px] text-slate-400">Performance Metrics</p>
+            <p className="text-xs font-bold text-stone-900">Analytics Hub</p>
+            <p className="text-[10px] text-stone-700">Test-Gated Metrics</p>
           </div>
         </Link>
 
         <Link
           to="/classroom"
-          className="p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm transition-all flex items-center gap-3 group"
+          className="p-4 rounded-xl bg-white border border-stone-200 hover:border-stone-400 transition-all flex items-center gap-3 group shadow-subtle"
         >
-          <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition-colors">
-            <MessageSquare className="w-4.5 h-4.5" />
+          <div className="w-9 h-9 rounded-lg bg-stone-100 text-stone-900 flex items-center justify-center group-hover:bg-stone-950 group-hover:text-white transition-colors">
+            <GraduationCap className="w-4.5 h-4.5" />
           </div>
           <div>
-            <p className="text-xs font-bold text-slate-800">Classroom Hub</p>
-            <p className="text-[10px] text-slate-400">Chats & Materials</p>
+            <p className="text-xs font-bold text-stone-900">Classroom Sync</p>
+            <p className="text-[10px] text-stone-700">Educator Outlines</p>
           </div>
         </Link>
       </div>
@@ -325,15 +276,15 @@ export default function DashboardPage() {
         {/* Left Column (8 cols): Today's Tasks & Enrolled Courses */}
         <div className="lg:col-span-8 space-y-6">
           {/* Today's Tasks */}
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
-            <div className="flex items-center justify-between">
+          <div className="bg-white rounded-xl border border-stone-200 shadow-subtle p-6 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-stone-100">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">Today's Study Plan</h2>
-                <p className="text-xs text-slate-500">Check off topics as you finish study sessions</p>
+                <h2 className="text-base font-bold text-stone-950">Today's Study Plan</h2>
+                <p className="text-xs text-stone-700">Mark topics complete as sessions conclude</p>
               </div>
               <Link
                 to="/planner"
-                className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
+                className="text-xs font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1"
               >
                 Full Timetable <ChevronRight className="w-3.5 h-3.5" />
               </Link>
@@ -341,13 +292,13 @@ export default function DashboardPage() {
 
             {loading ? (
               <div className="space-y-2">
-                {[1, 2, 3].map(i => <div key={i} className="h-14 rounded-2xl bg-slate-100 animate-pulse" />)}
+                {[1, 2, 3].map(i => <div key={i} className="h-12 rounded-lg bg-stone-100 animate-pulse" />)}
               </div>
             ) : todayTasks.length === 0 ? (
-              <div className="text-center py-10 text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
-                <CheckCircle className="w-8 h-8 text-emerald-500 mx-auto mb-2 opacity-80" />
-                <p className="font-semibold text-slate-700 text-sm">No pending tasks for today!</p>
-                <p className="text-xs text-slate-400 mt-1">Take a practice quiz or ask the AI Tutor a question.</p>
+              <div className="text-center py-10 bg-stone-50 rounded-lg border border-dashed border-stone-200">
+                <CheckCircle className="w-7 h-7 text-stone-400 mx-auto mb-2" />
+                <p className="font-bold text-stone-800 text-sm">No pending tasks for today</p>
+                <p className="text-xs text-stone-700 mt-1">Review upcoming modules in the calendar or launch a diagnostic test.</p>
               </div>
             ) : (
               <div className="space-y-2.5">
@@ -358,16 +309,16 @@ export default function DashboardPage() {
             )}
           </div>
 
-          {/* Enrolled Courses (Screenshot 2026-09-19 090201.png) */}
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
-            <div className="flex items-center justify-between">
+          {/* Enrolled Courses */}
+          <div className="bg-white rounded-xl border border-stone-200 shadow-subtle p-6 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-stone-100">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">Enrolled Courses</h2>
-                <p className="text-xs text-slate-500">Track module completion velocity</p>
+                <h2 className="text-base font-bold text-stone-950">Active Curriculum Tracks</h2>
+                <p className="text-xs text-stone-700">Track module completion velocity</p>
               </div>
               <Link
                 to="/syllabus"
-                className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
+                className="text-xs font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1"
               >
                 + Add Syllabus
               </Link>
@@ -382,30 +333,30 @@ export default function DashboardPage() {
                 return (
                   <div
                     key={i}
-                    className="p-5 rounded-2xl border border-slate-200 hover:border-indigo-300 transition-all bg-slate-50/50 flex flex-col justify-between"
+                    className="p-4 rounded-lg border border-stone-200 hover:border-stone-400 transition-all bg-stone-50/50 flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2 mb-2">
-                        <h3 className="font-bold text-slate-800 text-sm">{sub.subjectName}</h3>
-                        <span className="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
+                        <h3 className="font-bold text-stone-900 text-xs sm:text-sm leading-snug">{sub.subjectName}</h3>
+                        <span className="text-[11px] font-bold text-stone-800 bg-stone-200/80 px-2 py-0.5 rounded font-mono">
                           {pct}%
                         </span>
                       </div>
-                      <div className="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden mb-3">
+                      <div className="w-full h-1.5 rounded-full bg-stone-200 overflow-hidden mb-3">
                         <div
-                          className="h-full bg-indigo-600 rounded-full transition-all duration-700"
+                          className="h-full bg-orange-600 rounded-full transition-all duration-500"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-slate-200/60 text-xs">
-                      <span className="text-slate-500 font-medium">
+                    <div className="flex items-center justify-between pt-2 border-t border-stone-200 text-xs">
+                      <span className="text-stone-700 font-medium">
                         {completed} of {total} topics
                       </span>
                       <Link
                         to="/mock-test"
-                        className="font-bold text-indigo-600 hover:underline flex items-center gap-1"
+                        className="font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1"
                       >
                         Quiz Me <ArrowRight className="w-3 h-3" />
                       </Link>
@@ -417,69 +368,70 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Right Column (4 cols): Course Instructors / Buddies & Daily Notices */}
+        {/* Right Column (4 cols): Study Peers & Notices */}
         <div className="lg:col-span-4 space-y-6">
-          {/* Study Buddies / Instructors (Screenshot 2026-09-19 090201.png) */}
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-slate-900">Study Peers & Faculty</h2>
-              <Link to="/leaderboard" className="text-xs font-semibold text-indigo-600 hover:underline">
-                View Roster
+          {/* Study Peers & Instructors */}
+          <div className="bg-white rounded-xl border border-stone-200 shadow-subtle p-6 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-stone-100">
+              <h2 className="text-sm font-bold text-stone-950 uppercase tracking-wider">Cohort Faculty & Peers</h2>
+              <Link to="/leaderboard" className="text-xs font-semibold text-orange-600 hover:underline">
+                Roster
               </Link>
             </div>
 
-            <div className="flex items-center justify-around pt-2">
+            <div className="grid grid-cols-4 gap-2 pt-1 text-center">
               {[
-                { name: 'Dr. John', role: 'Faculty', avatar: '👨‍🏫', color: 'from-blue-400 to-indigo-500' },
-                { name: 'Alex M.', role: 'Rank 1', avatar: '🧑‍🎓', color: 'from-amber-400 to-orange-500' },
-                { name: 'Maya P.', role: 'Rank 2', avatar: '👩‍🎓', color: 'from-pink-400 to-rose-500' },
-                { name: 'Gemini', role: 'AI Tutor', avatar: '✨', color: 'from-teal-400 to-emerald-500' },
+                { name: 'Dr. John', role: 'Faculty', initial: 'DJ' },
+                { name: 'Alex M.', role: 'Rank 1', initial: 'AM' },
+                { name: 'Maya P.', role: 'Rank 2', initial: 'MP' },
+                { name: 'AI Tutor', role: 'System', initial: 'AI' },
               ].map((p, i) => (
-                <div key={i} className="flex flex-col items-center gap-1 text-center">
-                  <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${p.color} flex items-center justify-center text-xl shadow-md border-2 border-white`}>
-                    {p.avatar}
+                <div key={i} className="flex flex-col items-center gap-1">
+                  <div className="w-10 h-10 rounded-lg bg-stone-900 text-white flex items-center justify-center font-bold text-xs border border-stone-800 shadow-sm">
+                    {p.initial}
                   </div>
-                  <p className="text-xs font-bold text-slate-800 leading-tight mt-1">{p.name}</p>
-                  <p className="text-[10px] text-slate-400 font-medium">{p.role}</p>
+                  <p className="text-[11px] font-bold text-stone-900 leading-tight mt-1 truncate w-full">{p.name}</p>
+                  <p className="text-[10px] text-stone-600">{p.role}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Daily Notice Board (Screenshot 2026-09-19 090201.png) */}
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-slate-900">Daily Notice</h2>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Live Updates</span>
+          {/* Daily Notice Board */}
+          <div className="bg-white rounded-xl border border-stone-200 shadow-subtle p-6 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-stone-100">
+              <h2 className="text-sm font-bold text-stone-950 uppercase tracking-wider">Academic Bulletins</h2>
+              <span className="text-[10px] font-bold text-stone-700 bg-stone-100 px-2 py-0.5 rounded">Term 2026</span>
             </div>
 
             <div className="space-y-3">
-              <div className="p-3.5 rounded-2xl bg-amber-50/60 border border-amber-200/80 space-y-1">
+              <div className="p-3 rounded-lg bg-stone-50 border border-stone-200 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-amber-900">Upcoming Assessment</span>
-                  <span className="text-[10px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">In 3 Days</span>
+                  <span className="text-xs font-bold text-stone-900">Upcoming Assessment</span>
+                  <span className="text-[10px] font-semibold text-stone-700 bg-stone-200 px-1.5 py-0.5 rounded">In 3 Days</span>
                 </div>
-                <p className="text-xs text-amber-800 leading-relaxed">
+                <p className="text-xs text-stone-700 leading-relaxed">
                   Data Structures & Algorithms comprehensive quiz opens Friday at 09:00 AM.
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 space-y-1">
+              <div className="p-3 rounded-lg bg-stone-50 border border-stone-200 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-indigo-900">AI Tutor Available</span>
-                  <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">24/7 Live</span>
+                  <span className="text-xs font-bold text-stone-900">Socratic AI Assistant</span>
+                  <span className="text-[10px] font-semibold text-orange-700 bg-orange-100 px-1.5 py-0.5 rounded">Active</span>
                 </div>
-                <p className="text-xs text-indigo-800 leading-relaxed">
-                  Stuck on binary search tree rotations? Launch a doubt-clearing chat with Gemini.
+                <p className="text-xs text-stone-700 leading-relaxed">
+                  Reviewing balanced tree invariants? Consult the Socratic tutor for targeted doubt clearance.
                 </p>
               </div>
             </div>
 
             <Link
               to="/ai-tutor"
-              className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full py-2.5 px-4 rounded-lg bg-stone-950 hover:bg-stone-800 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-sm"
             >
-              <Sparkles className="w-3.5 h-3.5 text-indigo-600" /> Start AI Study Session
+              <span>Launch Socratic Session</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>

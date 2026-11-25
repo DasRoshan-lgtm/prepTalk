@@ -1,10 +1,10 @@
 import React, { useEffect, useState, useRef } from 'react';
 import {
-  Users, Plus, Copy, CheckCheck, BookOpen, Video, Hash,
+  Users, Plus, Copy, CheckCheck, BookOpen, Hash,
   Download, ChevronRight, FileText, Folder,
-  Bookmark, CheckCircle, RefreshCw, Sparkles, ExternalLink,
-  MessageSquare, Send, Paperclip, AlertCircle, Megaphone,
-  File, X, Pin, Eye, Share2, Bell, Check, Upload
+  Bookmark, CheckCircle, RefreshCw, Sparkles,
+  MessageSquare, Send, AlertCircle, Megaphone,
+  File, X, Pin, Eye, Share2, Bell, Upload, GraduationCap
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import axiosClient from '../api/axiosClient.js';
@@ -31,15 +31,15 @@ function JoinClassroomModal({ onClose, onJoined }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
-      <div className="w-full max-w-sm bg-white rounded-3xl shadow-2xl p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/60 backdrop-blur-xs px-4">
+      <div className="w-full max-w-sm bg-white rounded-xl shadow-2xl p-6 border border-stone-200">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600">
+          <div className="w-10 h-10 rounded-lg bg-stone-100 flex items-center justify-center text-orange-600 border border-stone-200">
             <Hash className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="font-bold text-slate-800 text-lg">Join Classroom</h2>
-            <p className="text-xs text-slate-500">Enter your educator's join code</p>
+            <h2 className="font-bold text-stone-900 text-base">Join Classroom</h2>
+            <p className="text-xs text-stone-500">Enter your educator's join code</p>
           </div>
         </div>
 
@@ -49,22 +49,22 @@ function JoinClassroomModal({ onClose, onJoined }) {
           onChange={e => setCode(e.target.value.toUpperCase())}
           placeholder="PREP-XXXX"
           maxLength={10}
-          className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-slate-900 text-center text-xl font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-3"
+          className="w-full px-4 py-2.5 rounded-lg border border-stone-300 text-stone-900 text-center text-xl font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500 mb-3 bg-white uppercase font-mono"
         />
 
-        {error && <p className="text-red-600 text-xs mb-3 font-medium">{error}</p>}
+        {error && <p className="text-rose-600 text-xs mb-3 font-semibold">{error}</p>}
 
         <div className="flex gap-2">
           <button
             onClick={onClose}
-            className="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-medium text-sm hover:bg-slate-50 transition-colors"
+            className="flex-1 py-2 rounded-lg border border-stone-300 text-stone-700 font-semibold text-xs hover:bg-stone-50 transition-colors"
           >
             Cancel
           </button>
           <button
             onClick={handleJoin}
             disabled={loading || !code.trim()}
-            className="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition-colors disabled:opacity-50"
+            className="flex-1 py-2 rounded-lg bg-orange-600 text-white font-semibold text-xs hover:bg-orange-700 transition-colors disabled:opacity-50 shadow-xs"
           >
             {loading ? 'Joining…' : 'Join Class'}
           </button>
@@ -87,41 +87,41 @@ function ShareCodeModal({ classroom, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-4">
-      <div className="w-full max-w-sm bg-slate-950 text-white rounded-3xl shadow-2xl p-6 border border-slate-800 space-y-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/70 backdrop-blur-xs px-4">
+      <div className="w-full max-w-sm bg-stone-950 text-white rounded-xl shadow-2xl p-6 border border-stone-800 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
+            <span className="p-1.5 rounded-md bg-stone-900 text-orange-500 border border-stone-800">
               <Share2 className="w-4 h-4" />
             </span>
             <h2 className="font-bold text-white text-base">Class Notification Code</h2>
           </div>
-          <button onClick={onClose} className="p-1 rounded-lg text-slate-400 hover:text-white">
+          <button onClick={onClose} className="p-1 rounded-md text-stone-400 hover:text-white">
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-stone-400">
           Share this notification code with students to join this specific curriculum stream.
         </p>
 
-        <div className="p-4 bg-slate-900 rounded-2xl border border-slate-800 text-center space-y-3">
+        <div className="p-4 bg-stone-900 rounded-lg border border-stone-800 text-center space-y-3">
           <div>
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-0.5">Assigned Class</span>
-            <span className="text-xl font-black text-amber-400 tracking-wide">{targetClass}</span>
+            <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block mb-0.5">Assigned Class</span>
+            <span className="text-lg font-bold text-white tracking-wide">{targetClass}</span>
           </div>
-          <div className="pt-2 border-t border-slate-800">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-0.5">Notification Code</span>
-            <span className="text-2xl font-black text-indigo-400 font-mono tracking-widest">{notificationCode}</span>
+          <div className="pt-2 border-t border-stone-800">
+            <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block mb-0.5">Notification Code</span>
+            <span className="text-2xl font-bold text-orange-500 font-mono tracking-widest">{notificationCode}</span>
           </div>
         </div>
 
         <button
           onClick={handleCopy}
-          className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-indigo-900/30"
+          className="w-full py-2.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all shadow-sm"
         >
-          {copied ? <CheckCheck className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
-          {copied ? 'Copied (Class & Code only)' : 'Copy Code & Class'}
+          {copied ? <CheckCheck className="w-4 h-4 text-white" /> : <Copy className="w-4 h-4" />}
+          {copied ? 'Copied to Clipboard' : 'Copy Code & Class'}
         </button>
       </div>
     </div>
@@ -132,56 +132,53 @@ function ViewHomeworkModal({ hw, onClose }) {
   const questionsList = hw.questions && Array.isArray(hw.questions) && hw.questions.length > 0
     ? hw.questions
     : [
-        '1. Provide the formal definitions, underlying principles, and architecture relevant to this topic.',
-        '2. Analyze comparative performance benchmarks and typical time/space complexities.',
+        '1. Provide formal definitions, underlying principles, and architecture relevant to this topic.',
+        '2. Analyze comparative performance benchmarks and time/space complexities.',
         '3. Implement a complete working code example or pseudocode showing the algorithm in practice.',
         '4. List three real-world industrial application scenarios and potential bottleneck pitfalls.'
       ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
-      <div className="w-full max-w-lg bg-white rounded-3xl shadow-2xl p-6 border border-slate-200 space-y-4 max-h-[85vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/60 backdrop-blur-xs px-4">
+      <div className="w-full max-w-lg bg-white rounded-xl shadow-2xl p-6 border border-stone-200 space-y-4 max-h-[85vh] overflow-y-auto">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 uppercase tracking-wider">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-stone-100 text-stone-800 uppercase tracking-wider border border-stone-200">
               Assignment Questions View
             </span>
-            <h2 className="font-extrabold text-slate-900 text-lg mt-1">{hw.title}</h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <h2 className="font-bold text-stone-900 text-base mt-1">{hw.title}</h2>
+            <p className="text-xs text-stone-500 mt-0.5">
               {hw.dueDate ? `Due Date: ${new Date(hw.dueDate).toLocaleDateString()}` : (hw.meta || 'Assigned')} · Max Marks: 100
             </p>
           </div>
-          <button onClick={onClose} className="p-1 rounded-lg text-slate-400 hover:text-slate-600">
+          <button onClick={onClose} className="p-1 rounded-md text-stone-400 hover:text-stone-600">
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Assigned Questions */}
-        <div className="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100 space-y-2.5">
-          <p className="font-bold text-indigo-950 text-xs uppercase tracking-wider">Assigned Questions & Problems:</p>
+        <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2.5">
+          <p className="font-bold text-stone-900 text-xs uppercase tracking-wider">Assigned Questions & Problems:</p>
           <div className="space-y-2">
             {questionsList.map((q, idx) => (
-              <div key={idx} className="p-2.5 bg-white rounded-xl border border-indigo-100/70 text-xs text-slate-800 leading-relaxed font-medium">
+              <div key={idx} className="p-2.5 bg-white rounded-lg border border-stone-200 text-xs text-stone-800 leading-relaxed font-medium">
                 {q}
               </div>
             ))}
           </div>
         </div>
 
-        {/* Instructions */}
-        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs text-slate-700">
-          <p className="font-bold text-slate-900">Task Overview & Instructions:</p>
-          <p className="leading-relaxed">
+        <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5 text-xs text-stone-700">
+          <p className="font-bold text-stone-900">Task Overview & Instructions:</p>
+          <p className="leading-relaxed text-stone-600">
             {hw.instructions || hw.description || 'Complete the assigned problem set according to syllabus guidelines. Prepare your solutions in your personal study notebook for review.'}
           </p>
         </div>
 
-        {/* View-Only footer: Zero submission buttons or file upload for students */}
-        <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
-          <p className="text-[11px] text-slate-400 italic">Questions view only</p>
+        <div className="flex items-center justify-between gap-2 pt-2 border-t border-stone-100">
+          <p className="text-[11px] text-stone-400 italic">Questions view only</p>
           <button
             onClick={onClose}
-            className="py-2.5 px-6 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs transition-colors"
+            className="py-2 px-5 rounded-lg bg-stone-900 hover:bg-black text-white font-semibold text-xs transition-colors"
           >
             Close
           </button>
@@ -245,99 +242,98 @@ function TeacherUploadHomeworkModal({ classroomId, onClose, onUploaded }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
-      <div className="w-full max-w-lg bg-white rounded-3xl shadow-2xl p-6 border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/60 backdrop-blur-xs px-4">
+      <div className="w-full max-w-lg bg-white rounded-xl shadow-2xl p-6 border border-stone-200 space-y-4 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600">
-              <FileText className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-stone-100 flex items-center justify-center text-orange-600 border border-stone-200">
+              <FileText className="w-4.5 h-4.5" />
             </div>
             <div>
-              <h2 className="font-extrabold text-slate-900 text-lg">Upload Homework Assignment</h2>
-              <p className="text-xs text-slate-500">Post assignment questions and problem sets for your classroom</p>
+              <h2 className="font-bold text-stone-900 text-base">Upload Homework Assignment</h2>
+              <p className="text-xs text-stone-500">Post assignment questions and problem sets for your classroom</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1 rounded-xl text-slate-400 hover:bg-slate-100">
-            <X className="w-5 h-5" />
+          <button onClick={onClose} className="p-1 rounded-md text-stone-400 hover:text-stone-600">
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         <form onSubmit={handlePostHomework} className="space-y-3.5">
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">Assignment Title *</label>
+            <label className="text-xs font-bold text-stone-700 block mb-1">Assignment Title *</label>
             <input
               type="text"
               value={title}
               onChange={e => setTitle(e.target.value)}
-              placeholder="e.g. Distributed Systems Problem Set 3: Consensus & Raft"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-semibold"
+              placeholder="e.g. Distributed Systems Problem Set 3: Consensus"
+              className="w-full px-3 py-2 rounded-lg border border-stone-300 text-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 font-semibold bg-white"
               required
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">Homework Questions / Problem Statement *</label>
+            <label className="text-xs font-bold text-stone-700 block mb-1">Homework Questions / Problem Statement *</label>
             <textarea
               rows={4}
               value={questionsText}
               onChange={e => setQuestionsText(e.target.value)}
-              placeholder="1. Define the consensus problem in asynchronous distributed systems.&#10;2. Analyze state machine replication under leader election failure.&#10;3. Calculate the quorum overlap for a 5-node cluster."
-              className="w-full p-3 rounded-2xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-400 focus:outline-none leading-relaxed font-mono"
+              placeholder="1. Define the consensus problem in asynchronous systems.&#10;2. Analyze state machine replication under leader election failure."
+              className="w-full p-3 rounded-lg border border-stone-300 text-xs focus:ring-2 focus:ring-orange-500 focus:outline-none leading-relaxed font-mono bg-white text-stone-900"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">General Instructions / Guidelines (Optional)</label>
+            <label className="text-xs font-bold text-stone-700 block mb-1">General Instructions (Optional)</label>
             <textarea
               rows={2}
               value={instructions}
               onChange={e => setInstructions(e.target.value)}
               placeholder="e.g. Reference Chapter 5 of the textbook. Show all derivation steps."
-              className="w-full p-3 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-400 focus:outline-none"
+              className="w-full p-2.5 rounded-lg border border-stone-300 text-xs focus:ring-2 focus:ring-orange-500 focus:outline-none bg-white text-stone-900"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-bold text-slate-700 block mb-1">Due Date (Optional)</label>
+              <label className="text-xs font-bold text-stone-700 block mb-1">Due Date (Optional)</label>
               <input
                 type="date"
                 value={dueDate}
                 onChange={e => setDueDate(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-400 focus:outline-none bg-white text-slate-800"
+                className="w-full px-3 py-2 rounded-lg border border-stone-300 text-xs focus:ring-2 focus:ring-orange-500 focus:outline-none bg-white text-stone-800"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold text-slate-700 block mb-1">Attach Question File (Optional)</label>
+              <label className="text-xs font-bold text-stone-700 block mb-1">Attach Question File (Optional)</label>
               <input
                 type="file"
                 onChange={e => setFile(e.target.files[0])}
-                className="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[11px] file:font-bold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer"
+                className="w-full text-xs text-stone-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-stone-100 file:text-stone-800 hover:file:bg-stone-200 cursor-pointer"
               />
             </div>
           </div>
 
           {error && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-semibold flex items-center gap-2">
+            <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800 font-semibold flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
-          {/* CRITICAL: Strictly NO submission button for teacher uploads! Labeled "Post Assignment" */}
-          <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+          <div className="flex items-center gap-2 pt-2 border-t border-stone-100">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-50 transition-colors"
+              className="flex-1 py-2 rounded-lg border border-stone-300 text-stone-700 font-semibold text-xs hover:bg-stone-50 transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading || !title.trim()}
-              className="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-md shadow-indigo-600/20 disabled:opacity-50"
+              className="flex-1 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs disabled:opacity-50"
             >
               {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
               {loading ? 'Posting…' : 'Post Assignment'}
@@ -385,7 +381,6 @@ function ClassroomSyllabusSubmissionModal({ classroom, onClose, onSubmitted }) {
         formData.append('courseTitle', courseTitle.trim());
       }
 
-      // Use classroom deployment endpoint if classroom id is present
       const uploadUrl = classroom?._id ? `/classroom/${classroom._id}/syllabus` : '/syllabus/upload';
 
       await axiosClient.post(uploadUrl, formData, {
@@ -401,58 +396,58 @@ function ClassroomSyllabusSubmissionModal({ classroom, onClose, onSubmitted }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
-      <div className="w-full max-w-lg bg-white rounded-3xl shadow-2xl p-6 border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/60 backdrop-blur-xs px-4">
+      <div className="w-full max-w-lg bg-white rounded-xl shadow-2xl p-6 border border-stone-200 space-y-4 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-violet-50 flex items-center justify-center text-violet-600">
-              <BookOpen className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-stone-100 flex items-center justify-center text-orange-600 border border-stone-200">
+              <BookOpen className="w-4.5 h-4.5" />
             </div>
             <div>
-              <h2 className="font-extrabold text-slate-900 text-lg">Syllabus Submission</h2>
-              <p className="text-xs text-slate-500">Upload and submit your curriculum syllabus for AI decomposition</p>
+              <h2 className="font-bold text-stone-900 text-base">Syllabus Submission</h2>
+              <p className="text-xs text-stone-500">Upload and submit your curriculum syllabus for AI decomposition</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1 rounded-xl text-slate-400 hover:bg-slate-100">
-            <X className="w-5 h-5" />
+          <button onClick={onClose} className="p-1 rounded-md text-stone-400 hover:text-stone-600">
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmitSyllabus} className="space-y-4">
+        <form onSubmit={handleSubmitSyllabus} className="space-y-3.5">
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">Course / Curriculum Title</label>
+            <label className="text-xs font-bold text-stone-700 block mb-1">Course / Curriculum Title</label>
             <input
               type="text"
               value={courseTitle}
               onChange={e => setCourseTitle(e.target.value)}
               placeholder="e.g. Distributed Systems & Algorithms"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 font-semibold"
+              className="w-full px-3 py-2 rounded-lg border border-stone-300 text-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 font-semibold bg-white"
             />
           </div>
 
           {/* Toggle File vs Text */}
-          <div className="flex rounded-xl bg-slate-100 p-1 text-xs font-bold">
+          <div className="flex rounded-lg bg-stone-100 p-1 text-xs font-semibold border border-stone-200">
             <button
               type="button"
               onClick={() => setMode('file')}
-              className={`flex-1 py-1.5 rounded-lg transition-all ${mode === 'file' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
+              className={`flex-1 py-1.5 rounded-md transition-all ${mode === 'file' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-600 hover:text-stone-900'}`}
             >
               Upload Document File
             </button>
             <button
               type="button"
               onClick={() => setMode('text')}
-              className={`flex-1 py-1.5 rounded-lg transition-all ${mode === 'text' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
+              className={`flex-1 py-1.5 rounded-md transition-all ${mode === 'text' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-600 hover:text-stone-900'}`}
             >
               Paste Text / Markdown
             </button>
           </div>
 
           {mode === 'file' ? (
-            <div className="p-4 rounded-2xl border-2 border-dashed border-slate-200 hover:border-violet-400 transition-colors text-center space-y-2 bg-slate-50">
-              <Upload className="w-8 h-8 text-violet-500 mx-auto" />
+            <div className="p-4 rounded-xl border-2 border-dashed border-stone-300 hover:border-orange-500 transition-colors text-center space-y-2 bg-stone-50/50">
+              <Upload className="w-7 h-7 text-orange-600 mx-auto" />
               <div>
-                <label className="cursor-pointer font-bold text-xs text-violet-600 hover:text-violet-700">
+                <label className="cursor-pointer font-semibold text-xs text-orange-600 hover:text-orange-700">
                   <span>Browse syllabus file</span>
                   <input
                     type="file"
@@ -461,12 +456,12 @@ function ClassroomSyllabusSubmissionModal({ classroom, onClose, onSubmitted }) {
                     className="hidden"
                   />
                 </label>
-                <p className="text-[11px] text-slate-400 mt-0.5">PDF, DOC, DOCX, TXT, or Image (up to 25MB)</p>
+                <p className="text-[11px] text-stone-400 mt-0.5">PDF, DOC, DOCX, TXT, or Image (up to 25MB)</p>
               </div>
               {file && (
-                <div className="p-2 rounded-xl bg-violet-100/70 border border-violet-200 text-xs font-semibold text-violet-900 flex items-center justify-between">
+                <div className="p-2 rounded-md bg-stone-100 border border-stone-200 text-xs font-semibold text-stone-900 flex items-center justify-between">
                   <span className="truncate">{file.name}</span>
-                  <button type="button" onClick={() => setFile(null)} className="text-violet-700 hover:text-violet-900">
+                  <button type="button" onClick={() => setFile(null)} className="text-stone-500 hover:text-stone-800">
                     <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -474,36 +469,36 @@ function ClassroomSyllabusSubmissionModal({ classroom, onClose, onSubmitted }) {
             </div>
           ) : (
             <div>
-              <label className="text-xs font-bold text-slate-700 block mb-1">Paste Syllabus Content</label>
+              <label className="text-xs font-bold text-stone-700 block mb-1">Paste Syllabus Content</label>
               <textarea
                 rows={5}
                 value={syllabusText}
                 onChange={e => setSyllabusText(e.target.value)}
                 placeholder="Paste course outline, units, topics, chapters, and reference books..."
-                className="w-full p-3 rounded-2xl border border-slate-200 text-xs focus:ring-2 focus:ring-violet-400 focus:outline-none leading-relaxed"
+                className="w-full p-2.5 rounded-lg border border-stone-300 text-xs focus:ring-2 focus:ring-orange-500 focus:outline-none leading-relaxed bg-white text-stone-900 font-mono"
               />
             </div>
           )}
 
           {error && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-semibold flex items-center gap-2">
+            <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800 font-semibold flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
-          <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+          <div className="flex items-center gap-2 pt-2 border-t border-stone-100">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-50 transition-colors"
+              className="flex-1 py-2 rounded-lg border border-stone-300 text-stone-700 font-semibold text-xs hover:bg-stone-50 transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading || (mode === 'file' && !file) || (mode === 'text' && !syllabusText.trim())}
-              className="flex-1 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-md shadow-violet-600/20 disabled:opacity-50"
+              className="flex-1 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs disabled:opacity-50"
             >
               {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
               {loading ? 'Processing…' : 'Submit Syllabus'}
@@ -540,29 +535,29 @@ function CreateClassroomModal({ onClose, onCreate }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
-      <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl p-6">
-        <h2 className="font-bold text-slate-800 text-lg mb-1">Create Virtual Classroom</h2>
-        <p className="text-xs text-slate-500 mb-4">Set up a space to broadcast syllabi, monitor progress, and share materials.</p>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/60 backdrop-blur-xs px-4">
+      <div className="w-full max-w-md bg-white rounded-xl shadow-2xl p-6 border border-stone-200">
+        <h2 className="font-bold text-stone-900 text-base mb-1">Create Virtual Classroom</h2>
+        <p className="text-xs text-stone-500 mb-4">Set up a space to broadcast syllabi, monitor progress, and share materials.</p>
 
         <div className="space-y-3 mb-4">
           <div>
-            <label className="text-xs font-semibold text-slate-700 mb-1 block">Classroom Name</label>
+            <label className="text-xs font-semibold text-stone-700 mb-1 block">Classroom Name</label>
             <input
               type="text"
               value={name}
               onChange={e => setName(e.target.value)}
               placeholder="e.g. MCA Batch 2026 - Systems Core"
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 font-semibold"
+              className="w-full px-3 py-2 rounded-lg border border-stone-300 text-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 font-semibold bg-white"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-700 mb-1 block">Target Class</label>
+            <label className="text-xs font-semibold text-stone-700 mb-1 block">Target Class</label>
             <select
               value={targetClass}
               onChange={e => setTargetClass(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-slate-800 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400 bg-white"
+              className="w-full px-3 py-2 rounded-lg border border-stone-300 text-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"
             >
               <option value="MCA">MCA</option>
               <option value="BCA">BCA</option>
@@ -577,30 +572,30 @@ function CreateClassroomModal({ onClose, onCreate }) {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-700 mb-1 block">Subject Discipline</label>
+            <label className="text-xs font-semibold text-stone-700 mb-1 block">Subject Discipline</label>
             <input
               type="text"
               value={subject}
               onChange={e => setSubject(e.target.value)}
               placeholder="e.g. Algorithms & Networks"
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              className="w-full px-3 py-2 rounded-lg border border-stone-300 text-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"
             />
           </div>
         </div>
 
-        {error && <p className="text-red-600 text-xs mb-3 font-semibold">{error}</p>}
+        {error && <p className="text-rose-600 text-xs mb-3 font-semibold">{error}</p>}
 
         <div className="flex gap-2">
           <button
             onClick={onClose}
-            className="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-medium text-sm hover:bg-slate-50 transition-colors"
+            className="flex-1 py-2 rounded-lg border border-stone-300 text-stone-700 font-semibold text-xs hover:bg-stone-50 transition-colors"
           >
             Cancel
           </button>
           <button
             onClick={handleCreate}
             disabled={loading || !name.trim()}
-            className="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition-colors disabled:opacity-50"
+            className="flex-1 py-2 rounded-lg bg-orange-600 text-white font-semibold text-xs hover:bg-orange-700 transition-colors disabled:opacity-50 shadow-xs"
           >
             {loading ? 'Creating…' : 'Create Classroom'}
           </button>
@@ -648,26 +643,26 @@ function UploadMaterialModal({ classroomId, onClose, onUploaded }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
-      <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/60 backdrop-blur-xs px-4">
+      <div className="w-full max-w-md bg-white rounded-xl shadow-2xl p-6 border border-stone-200">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-600">
-              <Upload className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-stone-100 flex items-center justify-center text-orange-600 border border-stone-200">
+              <Upload className="w-4.5 h-4.5" />
             </div>
             <div>
-              <h2 className="font-bold text-slate-900 text-lg">Upload Study Material</h2>
-              <p className="text-xs text-slate-500">Files will be shared with all classroom students</p>
+              <h2 className="font-bold text-stone-900 text-base">Upload Study Material</h2>
+              <p className="text-xs text-stone-500">Files will be shared with all classroom students</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1 rounded-xl text-slate-400 hover:bg-slate-100">
-            <X className="w-5 h-5" />
+          <button onClick={onClose} className="p-1 rounded-md text-stone-400 hover:text-stone-600">
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         <form onSubmit={handleUpload} className="space-y-3.5">
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">Select File (PDF, DOCX, PPT, Image)</label>
+            <label className="text-xs font-bold text-stone-700 block mb-1">Select File (PDF, DOCX, PPT, Image)</label>
             <input
               type="file"
               onChange={e => {
@@ -675,41 +670,41 @@ function UploadMaterialModal({ classroomId, onClose, onUploaded }) {
                 setFile(f);
                 if (f && !title) setTitle(f.name.replace(/\.[^/.]+$/, ''));
               }}
-              className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-800 hover:file:bg-amber-200 cursor-pointer"
+              className="w-full text-xs text-stone-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-stone-100 file:text-stone-800 hover:file:bg-stone-200 cursor-pointer"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">Material Title *</label>
+            <label className="text-xs font-bold text-stone-700 block mb-1">Material Title *</label>
             <input
               type="text"
               value={title}
               onChange={e => setTitle(e.target.value)}
-              placeholder="e.g. Unit 3 - Operating Systems Memory Management"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+              placeholder="e.g. Unit 3 - Memory Management Notes"
+              className="w-full px-3 py-2 rounded-lg border border-stone-300 text-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"
               required
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">Subject / Domain</label>
+            <label className="text-xs font-bold text-stone-700 block mb-1">Subject / Domain</label>
             <input
               type="text"
               value={subject}
               onChange={e => setSubject(e.target.value)}
               placeholder="e.g. Operating Systems"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full px-3 py-2 rounded-lg border border-stone-300 text-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">Brief Description / Instructions</label>
+            <label className="text-xs font-bold text-stone-700 block mb-1">Brief Description</label>
             <textarea
               value={description}
               onChange={e => setDescription(e.target.value)}
               placeholder="Notes, reading instructions, or assignment context..."
               rows={2}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none"
+              className="w-full px-3 py-2 rounded-lg border border-stone-300 text-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none bg-white"
             />
           </div>
 
@@ -719,17 +714,17 @@ function UploadMaterialModal({ classroomId, onClose, onUploaded }) {
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50"
+              className="flex-1 py-2 rounded-lg border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading || !file || !title.trim()}
-              className="flex-1 py-2.5 rounded-xl bg-amber-500 text-white text-xs font-bold hover:bg-amber-600 transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5"
+              className="flex-1 py-2 rounded-lg bg-orange-600 text-white text-xs font-semibold hover:bg-orange-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-xs"
             >
               {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
-              {loading ? 'Uploading…' : 'Upload & Notify Class'}
+              {loading ? 'Uploading…' : 'Upload Material'}
             </button>
           </div>
         </form>
@@ -741,7 +736,7 @@ function UploadMaterialModal({ classroomId, onClose, onUploaded }) {
 export default function ClassroomPage() {
   const navigate = useNavigate();
   const { user } = useAuthStore();
-  const { classroom, fetchClassroom, materials, homework, fetchMaterials } = useClassroomStore();
+  const { classroom, fetchClassroom, materials, homework } = useClassroomStore();
   const [classesList, setClassesList] = useState([]);
   const [activeClassIdx, setActiveClassIdx] = useState(0);
   const [showJoin, setShowJoin] = useState(false);
@@ -756,7 +751,7 @@ export default function ClassroomPage() {
   const [directJoinLoading, setDirectJoinLoading] = useState(false);
   const [copied, setCopied] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'chat'
+  const [activeTab, setActiveTab] = useState('overview');
 
   // Classroom chat state
   const [messages, setMessages] = useState([]);
@@ -795,7 +790,6 @@ export default function ClassroomPage() {
   const activeClass = classesList[activeClassIdx] || classroom || classesList[0] || {};
   const currentClassId = activeClass._id;
 
-  // Fetch chat messages
   const fetchMessages = async (showSpinner = false) => {
     if (!currentClassId) return;
     if (showSpinner) setChatLoading(true);
@@ -874,7 +868,7 @@ export default function ClassroomPage() {
         const next = prev.map(c => c._id === classId ? { ...c, isPinned: newPin } : c);
         return [...next].sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0));
       });
-      showToast(newPin ? '📌 Classroom pinned to top of list!' : 'Classroom unpinned.');
+      showToast(newPin ? 'Classroom pinned to top of list.' : 'Classroom unpinned.');
     } catch (err) {
       console.error(err);
       showToast('Failed to update pin status.');
@@ -884,7 +878,7 @@ export default function ClassroomPage() {
   const handleDownloadHw = (hw) => {
     const questionsText = hw.questions && Array.isArray(hw.questions) && hw.questions.length > 0
       ? hw.questions.map((q, idx) => `${idx + 1}. ${q}`).join('\n')
-      : '1. Provide the formal definitions, underlying principles, and architecture relevant to this topic.\n2. Analyze comparative performance benchmarks and typical time/space complexities.\n3. Implement a complete working code example or pseudocode showing the algorithm in practice.\n4. List three real-world industrial application scenarios and potential bottleneck pitfalls.';
+      : '1. Provide formal definitions, underlying principles, and architecture.\n2. Analyze comparative performance benchmarks.\n3. Implement a complete working code example.\n4. List real-world application scenarios.';
 
     const content = `PREPTALK AI STUDY PLANNER - HOMEWORK ASSIGNMENT\n================================================\nTitle: ${hw.title}\nClass: ${activeClass.targetClass || 'MCA'}\nSubject: ${activeClass.subject || 'Core Studies'}\nDue Date: ${hw.dueDate ? new Date(hw.dueDate).toLocaleDateString() : (hw.meta || 'Upcoming')}\nMax Marks: 100\n\nINSTRUCTIONS:\n${hw.instructions || hw.description || 'Complete the assigned theoretical questions and practical problem set in your personal study notebook.'}\n\nQUESTIONS / PROBLEMS:\n${questionsText}\n\n---\nAssigned for classroom review and study plan tracking.`;
     const blob = new Blob([content], { type: 'text/plain' });
@@ -894,7 +888,7 @@ export default function ClassroomPage() {
     a.download = `${hw.title.toLowerCase().replace(/[^a-z0-9]/g, '_')}_assignment.txt`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast(`Downloaded assignment questions: ${hw.title}`);
+    showToast(`Downloaded assignment: ${hw.title}`);
   };
 
   const copyCodeOnly = (code) => {
@@ -906,7 +900,6 @@ export default function ClassroomPage() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Real materials from current active class
   const classMaterials = activeClass.materials && activeClass.materials.length > 0
     ? activeClass.materials
     : (materials && materials.length > 0 ? materials : []);
@@ -914,11 +907,11 @@ export default function ClassroomPage() {
   if (loading) {
     return (
       <div className="p-6 space-y-4 max-w-7xl mx-auto">
-        <div className="h-10 w-48 rounded-xl bg-slate-200 animate-pulse" />
+        <div className="h-8 w-48 rounded-lg bg-stone-200 animate-pulse" />
         <div className="grid lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-3 h-96 rounded-3xl bg-slate-200 animate-pulse" />
-          <div className="lg:col-span-5 h-96 rounded-3xl bg-slate-200 animate-pulse" />
-          <div className="lg:col-span-4 h-96 rounded-3xl bg-slate-200 animate-pulse" />
+          <div className="lg:col-span-3 h-96 rounded-xl bg-stone-200 animate-pulse" />
+          <div className="lg:col-span-5 h-96 rounded-xl bg-stone-200 animate-pulse" />
+          <div className="lg:col-span-4 h-96 rounded-xl bg-stone-200 animate-pulse" />
         </div>
       </div>
     );
@@ -928,8 +921,8 @@ export default function ClassroomPage() {
     <div className="p-4 md:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700 animate-in slide-in-from-bottom duration-200 text-xs font-semibold">
-          <Bell className="w-4 h-4 text-amber-400 flex-shrink-0" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 bg-stone-950 text-white rounded-lg shadow-2xl border border-stone-800 animate-in slide-in-from-bottom duration-200 text-xs font-semibold">
+          <Bell className="w-4 h-4 text-orange-400 flex-shrink-0" />
           <span>{toastMsg}</span>
         </div>
       )}
@@ -997,30 +990,29 @@ export default function ClassroomPage() {
       {/* Top Header Controls */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-            <Users className="w-6 h-6 text-indigo-500" />
+          <h1 className="text-2xl font-bold text-stone-900 flex items-center gap-2">
+            <Users className="w-6 h-6 text-orange-600" />
             Classroom & Course Workspace
           </h1>
-          <p className="text-slate-500 text-sm">
+          <p className="text-stone-500 text-sm mt-0.5">
             {isTeacher ? 'Manage your classrooms, rosters, group discussions, and learning materials' : 'Enrolled classrooms, shared course materials, and group discussions'}
           </p>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
-          {/* Direct Code Join Input for students */}
           {!isTeacher && (
-            <form onSubmit={handleDirectJoin} className="flex items-center gap-1.5 bg-white p-1 rounded-2xl border border-slate-200 shadow-sm">
+            <form onSubmit={handleDirectJoin} className="flex items-center gap-1.5 bg-white p-1 rounded-lg border border-stone-300 shadow-xs">
               <input
                 type="text"
                 value={directCode}
                 onChange={e => setDirectCode(e.target.value.toUpperCase())}
-                placeholder="Code (e.g. PREP-XXXX)"
-                className="px-3 py-1.5 text-xs font-mono font-bold tracking-wider text-slate-800 focus:outline-none w-36 uppercase"
+                placeholder="PREP-XXXX"
+                className="px-2.5 py-1 text-xs font-mono font-bold tracking-wider text-stone-900 focus:outline-none w-32 uppercase"
               />
               <button
                 type="submit"
                 disabled={directJoinLoading || !directCode.trim()}
-                className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition-colors disabled:opacity-50"
+                className="px-3 py-1.5 rounded-md bg-stone-900 hover:bg-black text-white font-semibold text-xs transition-colors disabled:opacity-50"
               >
                 {directJoinLoading ? '...' : 'Join Class'}
               </button>
@@ -1030,16 +1022,16 @@ export default function ClassroomPage() {
           {isTeacher ? (
             <button
               onClick={() => setShowCreate(true)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition-colors shadow-sm shadow-indigo-600/20"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-orange-600 text-white font-semibold text-xs hover:bg-orange-700 transition-colors shadow-xs"
             >
               <Plus className="w-4 h-4" /> Create Class
             </button>
           ) : (
             <button
               onClick={() => setShowJoin(true)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 text-white font-semibold text-sm hover:bg-slate-900 transition-colors shadow-sm"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-stone-900 text-white font-semibold text-xs hover:bg-black transition-colors shadow-xs"
             >
-              <Hash className="w-4 h-4 text-amber-400" /> Enter Code Modal
+              <Hash className="w-4 h-4 text-orange-400" /> Enter Code Modal
             </button>
           )}
         </div>
@@ -1048,54 +1040,53 @@ export default function ClassroomPage() {
       {/* THREE-COLUMN CLASSROOM ARCHITECTURE */}
       <div className="grid lg:grid-cols-12 gap-6 items-start">
         {/* PANEL 1: My Classes List */}
-        <div className="lg:col-span-3 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-4">
-          <div className="flex items-center justify-between text-slate-800 font-bold text-lg">
+        <div className="lg:col-span-3 bg-white rounded-xl border border-stone-200/90 shadow-card p-5 space-y-4">
+          <div className="flex items-center justify-between text-stone-900 font-bold text-base">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-pink-100 flex items-center justify-center text-pink-600">
-                <Bookmark className="w-4 h-4 fill-current" />
+              <div className="w-7 h-7 rounded-md bg-stone-100 flex items-center justify-center text-stone-800 border border-stone-200">
+                <Bookmark className="w-4 h-4" />
               </div>
               <span>My Classes</span>
             </div>
             {isTeacher && (
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">PIN/UNPIN</span>
+              <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider">PIN/UNPIN</span>
             )}
           </div>
 
-          <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-            TODAY — {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+          <p className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">
+            Curricula · {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
           </p>
 
           <div className="space-y-2">
             {classesList.length === 0 ? (
-              <div className="p-4 text-center text-slate-400 text-xs rounded-2xl bg-slate-50 border border-dashed border-slate-200">
+              <div className="p-4 text-center text-stone-400 text-xs rounded-lg bg-stone-50 border border-dashed border-stone-200">
                 No classrooms enrolled yet. Click {isTeacher ? '"Create Class"' : '"Join Class"'} to begin.
               </div>
             ) : (
               classesList.map((cls, idx) => {
                 const isActive = activeClassIdx === idx;
-                const colorBar = cls.colorBar || (idx % 2 === 0 ? 'bg-amber-400' : 'bg-purple-500');
 
                 return (
                   <div
                     key={cls._id || idx}
                     onClick={() => setActiveClassIdx(idx)}
-                    className={`w-full text-left p-3.5 rounded-2xl transition-all relative overflow-hidden flex items-center justify-between cursor-pointer ${
+                    className={`w-full text-left p-3 rounded-lg transition-all relative overflow-hidden flex items-center justify-between cursor-pointer border ${
                       isActive
-                        ? 'bg-amber-50/70 border border-amber-200/80 shadow-sm'
-                        : 'hover:bg-slate-50 border border-transparent'
+                        ? 'bg-stone-50 border-orange-500/80 shadow-xs'
+                        : 'hover:bg-stone-50 border-stone-200/80'
                     }`}
                   >
-                    <span className={`absolute left-0 top-2 bottom-2 w-1.5 rounded-r-full ${colorBar}`} />
-                    <div className="pl-3 min-w-0 flex-1">
+                    <span className={`absolute left-0 top-2 bottom-2 w-1 rounded-r-md ${isActive ? 'bg-orange-600' : 'bg-stone-300'}`} />
+                    <div className="pl-2 min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <p className="font-bold text-slate-800 text-sm truncate">{cls.classroomName}</p>
+                        <p className="font-bold text-stone-900 text-xs truncate">{cls.classroomName}</p>
                         {cls.targetClass && (
-                          <span className="px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-extrabold">
+                          <span className="px-1.5 py-0.2 rounded bg-stone-100 text-stone-700 text-[10px] font-bold border border-stone-200">
                             {cls.targetClass}
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-slate-500 mt-0.5 truncate">{cls.subject || 'Core Curriculum'}</p>
+                      <p className="text-[11px] text-stone-500 mt-0.5 truncate">{cls.subject || 'Core Curriculum'}</p>
                     </div>
 
                     <div className="flex items-center gap-1">
@@ -1104,14 +1095,14 @@ export default function ClassroomPage() {
                           type="button"
                           onClick={(e) => handleTogglePin(cls._id, e)}
                           title={cls.isPinned ? 'Unpin classroom' : 'Pin classroom to top'}
-                          className={`p-1.5 rounded-lg hover:bg-slate-200/70 transition-colors ${
-                            cls.isPinned ? 'text-amber-500' : 'text-slate-300 hover:text-slate-600'
+                          className={`p-1 rounded hover:bg-stone-200 transition-colors ${
+                            cls.isPinned ? 'text-orange-600' : 'text-stone-300 hover:text-stone-600'
                           }`}
                         >
-                          <Pin className={`w-3.5 h-3.5 ${cls.isPinned ? 'fill-amber-500' : ''}`} />
+                          <Pin className={`w-3.5 h-3.5 ${cls.isPinned ? 'fill-orange-600' : ''}`} />
                         </button>
                       )}
-                      <ChevronRight className={`w-4 h-4 text-slate-400 ${isActive ? 'rotate-90 text-amber-600' : ''}`} />
+                      <ChevronRight className={`w-4 h-4 text-stone-400 ${isActive ? 'rotate-90 text-orange-600' : ''}`} />
                     </div>
                   </div>
                 );
@@ -1121,30 +1112,30 @@ export default function ClassroomPage() {
         </div>
 
         {/* PANEL 2: Selected Class Details OR Group Chat */}
-        <div className="lg:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-5 overflow-hidden">
+        <div className="lg:col-span-5 bg-white rounded-xl border border-stone-200/90 shadow-card p-6 space-y-5 overflow-hidden">
           {/* Tabs for Panel 2: Overview vs Group Chat */}
-          <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
+          <div className="flex items-center gap-2 border-b border-stone-100 pb-3">
             <button
               onClick={() => setActiveTab('overview')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
                 activeTab === 'overview'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-stone-900 text-white shadow-xs'
+                  : 'text-stone-600 hover:bg-stone-100'
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" /> Overview & Syllabus
             </button>
             <button
               onClick={() => setActiveTab('chat')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 relative ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 relative ${
                 activeTab === 'chat'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-stone-900 text-white shadow-xs'
+                  : 'text-stone-600 hover:bg-stone-100'
               }`}
             >
               <MessageSquare className="w-3.5 h-3.5" /> Classroom Chat
               {messages.length > 0 && (
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
               )}
             </button>
           </div>
@@ -1153,76 +1144,76 @@ export default function ClassroomPage() {
             <div className="space-y-5">
               <div>
                 <div className="flex items-center gap-2 flex-wrap mb-1">
-                  <h2 className="text-2xl font-black text-amber-500 tracking-tight">
+                  <h2 className="text-xl font-bold text-stone-900 tracking-tight">
                     {activeClass.classroomName || 'Class Details'}
                   </h2>
-                  <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs">
-                    🎓 Class: {activeClass.targetClass || 'MCA'}
+                  <span className="px-2 py-0.5 rounded-md bg-stone-100 text-stone-800 font-semibold text-xs border border-stone-200 flex items-center gap-1">
+                    <GraduationCap className="w-3.5 h-3.5 text-orange-600" /> {activeClass.targetClass || 'MCA'}
                   </span>
                   {activeClass.isPinned && (
-                    <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500 text-white font-bold text-[10px]">
+                    <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-stone-900 text-white font-bold text-[10px]">
                       <Pin className="w-3 h-3 fill-white" /> Pinned
                     </span>
                   )}
                 </div>
-                <div className="flex items-center gap-2 text-slate-600 text-xs font-medium mt-1">
-                  <BookOpen className="w-3.5 h-3.5 text-indigo-500" />
+                <div className="flex items-center gap-2 text-stone-600 text-xs font-medium mt-1">
+                  <BookOpen className="w-3.5 h-3.5 text-stone-500" />
                   <span>Subject: {activeClass.subject || 'Core Curriculum'}</span>
                 </div>
               </div>
 
-              {/* Student Avatars list */}
+              {/* Student Avatars list without emojis */}
               <div className="flex items-center gap-1.5 pt-1">
-                {['👨‍🎓', '👩‍🎓', '🧑‍🎓', '👩‍💻', '👨‍🏫'].map((emoji, i) => (
+                {['S1', 'S2', 'S3', 'S4', 'ED'].map((initials, i) => (
                   <div
                     key={i}
-                    className="w-8 h-8 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center text-sm shadow-sm"
+                    className="w-7 h-7 rounded-full bg-stone-100 border border-stone-300 flex items-center justify-center text-[10px] font-bold text-stone-700"
                   >
-                    {emoji}
+                    {initials}
                   </div>
                 ))}
-                <span className="w-8 h-8 rounded-full bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center border-2 border-white shadow-sm">
-                  {activeClass.studentIds ? activeClass.studentIds.length : '+5'} Enrolled
+                <span className="text-xs text-stone-500 font-medium pl-1">
+                  {activeClass.studentIds ? activeClass.studentIds.length : 'Multiple'} Enrolled
                 </span>
               </div>
 
               {/* Description */}
-              <p className="text-slate-600 text-sm leading-relaxed">
+              <p className="text-stone-600 text-xs leading-relaxed">
                 {activeClass.description ||
-                  'Lessons will focus on improving core concepts, problem-solving techniques, and collaborative doubt clearance.'}
+                  'Lessons will focus on core concepts, problem-solving techniques, and collaborative doubt clearance.'}
               </p>
 
-              {/* Dedicated Syllabus Submission Section */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-violet-50 via-indigo-50/40 to-white border border-violet-200/80 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-4 overflow-hidden relative">
+              {/* Dedicated Syllabus Submission Section (Classy Orange & Black Re-architecture) */}
+              <div className="p-4 sm:p-5 rounded-xl bg-white border border-stone-200/90 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4 relative">
                 <div className="flex items-start gap-3 min-w-0 flex-1">
-                  <div className="w-9 h-9 rounded-xl bg-violet-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm shadow-violet-500/25">
+                  <div className="w-10 h-10 rounded-lg bg-[#0A0A0A] text-[#F45A0A] flex items-center justify-center flex-shrink-0 border border-stone-800 shadow-xs">
                     <FileText className="w-5 h-5" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h4 className="text-sm font-black text-slate-900">
+                      <h4 className="text-sm font-bold text-stone-900">
                         Syllabus Submission & Course Plan
                       </h4>
-                      <span className="px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 text-[10px] font-extrabold uppercase tracking-wide">
-                        Dedicated
+                      <span className="px-2 py-0.5 rounded bg-stone-100 text-stone-700 text-[10px] font-mono font-bold uppercase tracking-wider border border-stone-200">
+                        DEDICATED
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                    <p className="text-xs text-stone-500 mt-1 leading-relaxed">
                       Upload and submit course syllabi (PDF, DOCX, TXT) to automatically parse modules, topics, and structured study plans.
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap flex-shrink-0 pt-1 xl:pt-0">
+                <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap shrink-0">
                   <button
                     onClick={() => setShowSyllabusModal(true)}
-                    className="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-all shadow-md shadow-violet-600/20 flex items-center gap-1.5 whitespace-nowrap"
+                    className="px-4 py-2.5 rounded-lg bg-[#F45A0A] hover:bg-[#DC4E06] active:bg-[#B83E02] text-white text-xs font-semibold transition-all shadow-xs flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                     title="Upload and submit syllabus file"
                   >
                     <Upload className="w-3.5 h-3.5" /> Submit Syllabus
                   </button>
                   <button
                     onClick={() => navigate('/syllabus')}
-                    className="px-3 py-2 rounded-xl bg-white border border-violet-200 text-violet-700 hover:bg-violet-50 text-xs font-bold transition-colors whitespace-nowrap shadow-xs"
+                    className="px-3.5 py-2.5 rounded-lg bg-white border border-stone-300 text-stone-800 hover:bg-stone-50 hover:border-stone-400 text-xs font-semibold transition-colors whitespace-nowrap shadow-xs cursor-pointer"
                     title="Open Full Syllabus Planner"
                   >
                     View Planner
@@ -1232,36 +1223,36 @@ export default function ClassroomPage() {
 
               {/* Class Syllabus Textbooks */}
               <div>
-                <p className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-3">
+                <p className="text-xs font-bold text-stone-700 uppercase tracking-wider mb-2.5">
                   Class Syllabus Textbooks
                 </p>
                 <div className="flex gap-3">
-                  <div className="w-20 h-24 rounded-2xl bg-gradient-to-br from-teal-300 to-emerald-400 p-2 text-white flex flex-col justify-between shadow-md relative overflow-hidden">
-                    <span className="text-xs font-bold bg-white/30 px-1.5 py-0.5 rounded-md w-fit">A</span>
-                    <span className="text-[10px] font-extrabold leading-tight">Algorithms Core</span>
+                  <div className="w-24 h-28 rounded-lg bg-stone-900 p-2.5 text-white flex flex-col justify-between border border-stone-800 shadow-sm relative overflow-hidden">
+                    <span className="text-[10px] font-bold bg-stone-800 px-1.5 py-0.5 rounded w-fit text-orange-400">Vol I</span>
+                    <span className="text-xs font-bold leading-tight">Algorithms Core</span>
                   </div>
-                  <div className="w-20 h-24 rounded-2xl bg-gradient-to-br from-amber-300 to-yellow-400 p-2 text-slate-900 flex flex-col justify-between shadow-md relative overflow-hidden">
-                    <span className="text-xs font-bold bg-black/15 px-1.5 py-0.5 rounded-md w-fit">B</span>
-                    <span className="text-[10px] font-extrabold leading-tight">Networks Guide</span>
+                  <div className="w-24 h-28 rounded-lg bg-stone-100 p-2.5 text-stone-900 flex flex-col justify-between border border-stone-300 shadow-sm relative overflow-hidden">
+                    <span className="text-[10px] font-bold bg-white px-1.5 py-0.5 rounded w-fit text-stone-800 border border-stone-200">Vol II</span>
+                    <span className="text-xs font-bold leading-tight">Networks Guide</span>
                   </div>
                 </div>
               </div>
 
-              {/* Share Code and Notification Code - strictly displays Class & Notification Code */}
+              {/* Share Code and Notification Code */}
               {activeClass.joinCode && (
-                <div className="p-3.5 bg-slate-900 text-white rounded-2xl flex items-center justify-between border border-slate-800">
+                <div className="p-3.5 bg-stone-950 text-white rounded-xl flex items-center justify-between border border-stone-800">
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                    <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block">
                       Class: {activeClass.targetClass || 'MCA'}
                     </span>
-                    <p className="text-sm font-black text-indigo-400 font-mono tracking-wider">
+                    <p className="text-sm font-bold text-orange-500 font-mono tracking-wider">
                       Notification Code: {activeClass.joinCode}
                     </p>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => copyCodeOnly(activeClass.joinCode)}
-                      className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition-colors"
+                      className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-xs font-semibold text-stone-200 transition-colors"
                       title="Copy Class & Notification Code"
                     >
                       {copied ? <CheckCheck className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -1269,7 +1260,7 @@ export default function ClassroomPage() {
                     </button>
                     <button
                       onClick={() => setShowShareModal(true)}
-                      className="p-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition-colors"
+                      className="p-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white transition-colors"
                       title="Open Share Code Modal"
                     >
                       <Share2 className="w-4 h-4" />
@@ -1279,37 +1270,37 @@ export default function ClassroomPage() {
               )}
 
               {/* Action Buttons */}
-              <div className="flex items-center gap-2 pt-2 flex-wrap">
+              <div className="flex items-center gap-2 pt-1 flex-wrap">
                 <button
                   onClick={() => setActiveTab('chat')}
-                  className="flex-1 min-w-[130px] py-3 px-4 rounded-2xl bg-indigo-600 text-white font-bold text-xs hover:bg-indigo-700 transition-all shadow-md shadow-indigo-600/20 text-center flex items-center justify-center gap-2"
+                  className="flex-1 min-w-[120px] py-2.5 px-3.5 rounded-lg bg-stone-900 text-white font-semibold text-xs hover:bg-black transition-all shadow-xs text-center flex items-center justify-center gap-1.5"
                 >
-                  <MessageSquare className="w-4 h-4" /> Group Chat
+                  <MessageSquare className="w-3.5 h-3.5" /> Group Chat
                 </button>
 
                 <button
                   onClick={() => setShowSyllabusModal(true)}
-                  className="py-3 px-4 rounded-2xl bg-violet-600 text-white font-bold text-xs hover:bg-violet-700 transition-all shadow-md shadow-violet-600/20 text-center flex items-center gap-1.5"
+                  className="py-2.5 px-3.5 rounded-lg bg-orange-600 text-white font-semibold text-xs hover:bg-orange-700 transition-all shadow-xs text-center flex items-center gap-1.5"
                   title="Upload and submit syllabus for this classroom"
                 >
-                  <Upload className="w-4 h-4" /> Syllabus Submission
+                  <Upload className="w-3.5 h-3.5" /> Syllabus Submission
                 </button>
 
                 {isTeacher && (
                   <>
                     <button
                       onClick={() => setShowUploadHomeworkModal(true)}
-                      className="py-3 px-4 rounded-2xl bg-sky-600 text-white font-bold text-xs hover:bg-sky-700 transition-all shadow-md shadow-sky-600/20 text-center flex items-center gap-1.5"
+                      className="py-2.5 px-3 rounded-lg bg-stone-800 text-white font-semibold text-xs hover:bg-stone-900 transition-all shadow-xs text-center flex items-center gap-1.5"
                       title="Upload homework assignments or questions"
                     >
-                      <Plus className="w-4 h-4" /> Post Homework
+                      <Plus className="w-3.5 h-3.5" /> Post Homework
                     </button>
 
                     <button
                       onClick={() => setShowUploadModal(true)}
-                      className="py-3 px-4 rounded-2xl bg-amber-500 text-white font-bold text-xs hover:bg-amber-600 transition-all shadow-md shadow-amber-500/20 text-center flex items-center gap-1.5"
+                      className="py-2.5 px-3 rounded-lg bg-white border border-stone-300 text-stone-800 font-semibold text-xs hover:bg-stone-50 transition-all shadow-xs text-center flex items-center gap-1.5"
                     >
-                      <Upload className="w-4 h-4" /> Share Material
+                      <Upload className="w-3.5 h-3.5" /> Share Material
                     </button>
                   </>
                 )}
@@ -1317,26 +1308,26 @@ export default function ClassroomPage() {
             </div>
           ) : (
             /* GROUP CHAT & ANNOUNCEMENTS */
-            <div className="flex flex-col h-[500px]">
-              <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+            <div className="flex flex-col h-[480px]">
+              <div className="flex items-center justify-between pb-2 border-b border-stone-100">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-xs font-bold text-slate-700">Live Classroom Room</span>
+                  <span className="text-xs font-bold text-stone-800">Live Classroom Discussion</span>
                 </div>
-                <span className="text-[11px] text-slate-400">Updates every 6s</span>
+                <span className="text-[11px] text-stone-400">Synced every 6s</span>
               </div>
 
               {/* Message scroll list */}
               <div className="flex-1 overflow-y-auto py-3 space-y-3 pr-1">
                 {chatLoading ? (
-                  <div className="text-center py-10 text-slate-400 text-xs flex items-center justify-center gap-2">
-                    <RefreshCw className="w-4 h-4 animate-spin text-indigo-500" /> Loading messages...
+                  <div className="text-center py-10 text-stone-400 text-xs flex items-center justify-center gap-2">
+                    <RefreshCw className="w-4 h-4 animate-spin text-orange-600" /> Loading messages...
                   </div>
                 ) : messages.length === 0 ? (
-                  <div className="text-center py-12 text-slate-400 text-xs bg-slate-50 rounded-2xl border border-dashed border-slate-200 p-4">
-                    <MessageSquare className="w-8 h-8 text-slate-300 mx-auto mb-2" />
-                    <p className="font-semibold text-slate-600">No messages in this classroom yet.</p>
-                    <p className="text-slate-400 mt-1">Start a conversation or ask your educator a question!</p>
+                  <div className="text-center py-12 text-stone-400 text-xs bg-stone-50 rounded-xl border border-dashed border-stone-200 p-4">
+                    <MessageSquare className="w-8 h-8 text-stone-300 mx-auto mb-2" />
+                    <p className="font-semibold text-stone-700">No messages in this classroom yet.</p>
+                    <p className="text-stone-400 mt-1">Start a conversation or ask your educator a question!</p>
                   </div>
                 ) : (
                   messages.map((msg, i) => {
@@ -1350,28 +1341,28 @@ export default function ClassroomPage() {
                         className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}
                       >
                         {isAnnounce ? (
-                          <div className="w-full my-1.5 p-3 rounded-2xl bg-amber-50 border border-amber-200 shadow-sm space-y-1">
+                          <div className="w-full my-1.5 p-3 rounded-lg bg-amber-50 border border-amber-200 shadow-xs space-y-1">
                             <div className="flex items-center justify-between">
-                              <span className="text-xs font-extrabold text-amber-900 flex items-center gap-1.5">
-                                <Megaphone className="w-3.5 h-3.5 text-amber-600" /> Announcement by {msg.senderName}
+                              <span className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                                <Megaphone className="w-3.5 h-3.5 text-amber-700" /> Announcement by {msg.senderName}
                               </span>
-                              <span className="text-[10px] text-amber-600 font-medium">
+                              <span className="text-[10px] text-amber-700 font-medium">
                                 {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                               </span>
                             </div>
                             <p className="text-xs text-amber-950 font-medium leading-relaxed">{msg.content}</p>
                           </div>
                         ) : (
-                          <div className={`max-w-[85%] rounded-2xl p-3 shadow-sm ${
+                          <div className={`max-w-[85%] rounded-lg p-3 shadow-xs ${
                             isMe
-                              ? 'bg-indigo-600 text-white rounded-br-sm'
+                              ? 'bg-stone-900 text-white rounded-br-xs'
                               : isEdu
-                              ? 'bg-amber-50 border border-amber-200 text-slate-900 rounded-bl-sm'
-                              : 'bg-slate-100 text-slate-800 rounded-bl-sm'
+                              ? 'bg-orange-50 border border-orange-200 text-stone-900 rounded-bl-xs'
+                              : 'bg-stone-100 text-stone-800 rounded-bl-xs border border-stone-200'
                           }`}>
                             <div className="flex items-center justify-between gap-3 text-[10px] opacity-75 mb-1 font-semibold">
                               <span>
-                                {msg.senderName} {isEdu && '🎓 (Educator)'}
+                                {msg.senderName} {isEdu && '(Educator)'}
                               </span>
                               <span>
                                 {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
@@ -1385,8 +1376,8 @@ export default function ClassroomPage() {
                                 target="_blank"
                                 rel="noreferrer"
                                 download
-                                className={`mt-2 p-2 rounded-xl flex items-center gap-2 text-xs font-semibold ${
-                                  isMe ? 'bg-white/20 text-white' : 'bg-white border border-slate-200 text-indigo-700'
+                                className={`mt-2 p-2 rounded-md flex items-center gap-2 text-xs font-semibold ${
+                                  isMe ? 'bg-white/20 text-white' : 'bg-white border border-stone-200 text-stone-900'
                                 }`}
                               >
                                 <File className="w-3.5 h-3.5" />
@@ -1406,17 +1397,17 @@ export default function ClassroomPage() {
               {chatError && <p className="text-xs text-rose-600 font-semibold mb-1">{chatError}</p>}
 
               {/* Chat Input form */}
-              <form onSubmit={handleSendMessage} className="pt-2 border-t border-slate-100 space-y-2">
+              <form onSubmit={handleSendMessage} className="pt-2 border-t border-stone-100 space-y-2">
                 {isTeacher && (
                   <div className="flex items-center justify-between px-1">
-                    <label className="flex items-center gap-1.5 text-xs text-slate-600 font-semibold cursor-pointer">
+                    <label className="flex items-center gap-1.5 text-xs text-stone-600 font-semibold cursor-pointer">
                       <input
                         type="checkbox"
                         checked={isAnnouncement}
                         onChange={e => setIsAnnouncement(e.target.checked)}
-                        className="rounded text-amber-500 focus:ring-amber-400"
+                        className="rounded text-orange-600 focus:ring-orange-500"
                       />
-                      <span>Post as Official Announcement 📢</span>
+                      <span>Post as Official Announcement</span>
                     </label>
                   </div>
                 )}
@@ -1431,12 +1422,12 @@ export default function ClassroomPage() {
                         ? "Broadcast an announcement to all students..."
                         : "Type message in classroom chat..."
                     }
-                    className="flex-1 px-4 py-2.5 rounded-2xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                    className="flex-1 px-3.5 py-2 rounded-lg border border-stone-300 text-xs text-stone-900 focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"
                   />
                   <button
                     type="submit"
                     disabled={sendingMsg || !messageInput.trim()}
-                    className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center hover:bg-indigo-700 transition-colors disabled:opacity-50 flex-shrink-0"
+                    className="w-9 h-9 rounded-lg bg-orange-600 text-white flex items-center justify-center hover:bg-orange-700 transition-colors disabled:opacity-50 flex-shrink-0 shadow-xs"
                   >
                     {sendingMsg ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   </button>
@@ -1449,28 +1440,28 @@ export default function ClassroomPage() {
         {/* PANEL 3: Materials & Homework */}
         <div className="lg:col-span-4 space-y-6">
           {/* Materials Box */}
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div className="bg-white rounded-xl border border-stone-200/90 shadow-card p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-amber-100 flex items-center justify-center text-amber-600">
-                  <Folder className="w-4 h-4 fill-current" />
+                <div className="w-7 h-7 rounded-md bg-stone-100 flex items-center justify-center text-stone-800 border border-stone-200">
+                  <Folder className="w-4 h-4" />
                 </div>
-                <h3 className="font-bold text-slate-900 text-base">Study Materials</h3>
+                <h3 className="font-bold text-stone-900 text-sm">Study Materials</h3>
               </div>
 
               {isTeacher && (
                 <button
                   onClick={() => setShowUploadModal(true)}
-                  className="px-2.5 py-1 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 text-xs font-bold flex items-center gap-1 transition-colors"
+                  className="px-2.5 py-1 rounded-md bg-stone-100 text-stone-800 border border-stone-300 hover:bg-stone-200 text-xs font-semibold flex items-center gap-1 transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5" /> Upload
                 </button>
               )}
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {classMaterials.length === 0 ? (
-                <div className="p-4 text-center text-slate-400 text-xs bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+                <div className="p-4 text-center text-stone-400 text-xs bg-stone-50 rounded-lg border border-dashed border-stone-200">
                   No learning materials uploaded yet.
                 </div>
               ) : (
@@ -1480,15 +1471,15 @@ export default function ClassroomPage() {
                   return (
                     <div
                       key={m._id || m.id || i}
-                      className="flex items-center justify-between p-2.5 rounded-2xl hover:bg-slate-50 transition-colors group border border-slate-100"
+                      className="flex items-center justify-between p-2.5 rounded-lg hover:bg-stone-50 transition-colors border border-stone-200"
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-7 h-7 rounded-md bg-stone-100 text-stone-800 font-bold text-[10px] flex items-center justify-center flex-shrink-0 border border-stone-200">
                           {m.fileType || 'DOC'}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-xs font-bold text-slate-800 truncate">{m.title}</p>
-                          <p className="text-[11px] text-slate-400 truncate">
+                          <p className="text-xs font-semibold text-stone-900 truncate">{m.title}</p>
+                          <p className="text-[10px] text-stone-400 truncate">
                             {m.description || (m.uploadedAt ? new Date(m.uploadedAt).toLocaleDateString() : 'Ready to open')}
                           </p>
                         </div>
@@ -1500,7 +1491,7 @@ export default function ClassroomPage() {
                           target="_blank"
                           rel="noreferrer"
                           download={m.fileName || true}
-                          className="p-2 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
+                          className="p-1.5 rounded-md text-stone-500 hover:text-orange-600 hover:bg-stone-100 transition-colors"
                           title="Download study material"
                         >
                           <Download className="w-4 h-4" />
@@ -1508,9 +1499,9 @@ export default function ClassroomPage() {
                       ) : (
                         <button
                           onClick={() => showToast(`Opening ${m.title}`)}
-                          className="p-2 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
+                          className="p-1.5 rounded-md text-stone-500 hover:text-orange-600 hover:bg-stone-100 transition-colors"
                         >
-                          <CheckCircle className="w-4 h-4 text-emerald-500" />
+                          <CheckCircle className="w-4 h-4 text-emerald-600" />
                         </button>
                       )}
                     </div>
@@ -1520,32 +1511,32 @@ export default function ClassroomPage() {
             </div>
           </div>
 
-          {/* Homework Box - Teachers upload homework/questions; Students view questions only */}
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-4">
+          {/* Homework Box */}
+          <div className="bg-white rounded-xl border border-stone-200/90 shadow-card p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-sky-100 flex items-center justify-center text-sky-600">
-                  <FileText className="w-4 h-4 fill-current" />
+                <div className="w-7 h-7 rounded-md bg-stone-100 flex items-center justify-center text-stone-800 border border-stone-200">
+                  <FileText className="w-4 h-4" />
                 </div>
-                <h3 className="font-bold text-slate-900 text-base">Homework & Questions</h3>
+                <h3 className="font-bold text-stone-900 text-sm">Homework & Questions</h3>
               </div>
               <div className="flex items-center gap-2">
                 {isTeacher && (
                   <button
                     onClick={() => setShowUploadHomeworkModal(true)}
-                    className="px-2.5 py-1 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 text-xs font-bold flex items-center gap-1 transition-colors"
+                    className="px-2.5 py-1 rounded-md bg-stone-100 text-stone-800 border border-stone-300 hover:bg-stone-200 text-xs font-semibold flex items-center gap-1 transition-colors"
                     title="Upload homework assignment or questions"
                   >
-                    <Plus className="w-3.5 h-3.5" /> Post Homework
+                    <Plus className="w-3.5 h-3.5" /> Post
                   </button>
                 )}
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                <span className="text-[10px] font-bold text-stone-500 uppercase tracking-wider">
                   {homework.length} ASSIGNED
                 </span>
               </div>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {(homework && homework.length > 0 ? homework : [
                 {
                   id: 'h1',
@@ -1572,40 +1563,38 @@ export default function ClassroomPage() {
                 return (
                   <div
                     key={hwId}
-                    className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 hover:border-indigo-200 transition-all"
+                    className="p-3 rounded-lg bg-stone-50 border border-stone-200 space-y-2 hover:border-stone-300 transition-all"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold text-slate-800 leading-snug">{hw.title}</p>
-                        <p className="text-[11px] text-slate-400 mt-0.5">
+                        <p className="text-xs font-bold text-stone-900 leading-snug">{hw.title}</p>
+                        <p className="text-[11px] text-stone-500 mt-0.5">
                           {hw.dueDate ? `Due: ${new Date(hw.dueDate).toLocaleDateString()}` : (hw.meta || 'Assigned by Educator')}
                         </p>
                       </div>
 
-                      <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold flex-shrink-0">
-                        {questionsCount > 0 ? `${questionsCount} Questions` : 'Questions Available'}
+                      <span className="px-2 py-0.5 rounded-md bg-white border border-stone-200 text-stone-700 text-[10px] font-bold flex-shrink-0">
+                        {questionsCount > 0 ? `${questionsCount} Qs` : 'Available'}
                       </span>
                     </div>
 
-                    {/* Action buttons: Download & View Questions strictly.
-                        CRITICAL: Students must NOT have any file upload or homework submission functionality/buttons */}
-                    <div className="flex items-center gap-2 pt-1 border-t border-slate-200/60">
+                    <div className="flex items-center gap-2 pt-1 border-t border-stone-200/60">
                       <button
                         onClick={() => handleDownloadHw(hw)}
-                        className="flex-1 py-1.5 px-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center justify-center gap-1 transition-colors shadow-2xs"
+                        className="flex-1 py-1.5 px-2 rounded-md bg-white border border-stone-300 hover:bg-stone-50 text-stone-800 text-[11px] font-semibold flex items-center justify-center gap-1 transition-colors shadow-2xs"
                         title="Download assignment attachment or questions"
                       >
-                        <Download className="w-3 h-3 text-slate-500" />
+                        <Download className="w-3 h-3 text-stone-500" />
                         Download
                       </button>
 
                       <button
                         onClick={() => setViewingHw(hw)}
-                        className="flex-1 py-1.5 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold flex items-center justify-center gap-1 transition-colors shadow-2xs"
+                        className="flex-1 py-1.5 px-2 rounded-md bg-stone-900 hover:bg-black text-white text-[11px] font-semibold flex items-center justify-center gap-1 transition-colors shadow-2xs"
                         title="View homework questions"
                       >
                         <Eye className="w-3 h-3" />
-                        View Questions
+                        View
                       </button>
                     </div>
                   </div>
@@ -1618,4 +1607,3 @@ export default function ClassroomPage() {
     </div>
   );
 }
-

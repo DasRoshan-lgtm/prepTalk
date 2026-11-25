@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { User, Zap, Flame, Star, Shield, Settings, Save, Camera, Trophy, CheckCircle } from 'lucide-react';
+import { User, Zap, Flame, Star, Shield, Settings, Save, Trophy, CheckCircle, GraduationCap } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore.js';
 import axiosClient from '../api/axiosClient.js';
 
@@ -19,7 +19,7 @@ function xpToNextLevel(xp) {
 }
 
 export default function ProfilePage() {
-  const { user, fetchProfile, updateUserGamification } = useAuthStore();
+  const { user, fetchProfile } = useAuthStore();
   const [editMode, setEditMode] = useState(false);
   const [name, setName] = useState(user?.name || '');
   const [studentClass, setStudentClass] = useState(user?.profile?.studentClass || 'MCA');
@@ -54,48 +54,54 @@ export default function ProfilePage() {
 
   return (
     <div className="p-4 md:p-6 lg:p-8 space-y-6 max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-        <User className="w-6 h-6 text-indigo-500" /> My Profile
-      </h1>
+      <div>
+        <h1 className="text-2xl font-bold text-stone-900 flex items-center gap-2">
+          <User className="w-6 h-6 text-orange-600" /> My Profile
+        </h1>
+        <p className="text-stone-500 text-sm mt-0.5">Manage your academic profile, degree program, and learning milestones</p>
+      </div>
 
       {msg && (
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm">
-          <CheckCircle className="w-4 h-4" />{msg}
+        <div className="flex items-center gap-2 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
+          <CheckCircle className="w-4 h-4 text-emerald-600" />
+          <span>{msg}</span>
         </div>
       )}
 
       {/* Profile Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        {/* Header gradient */}
-        <div className="h-24 mesh-gradient-header" />
+      <div className="bg-white rounded-xl border border-stone-200/90 shadow-card overflow-hidden">
+        {/* Matte dark charcoal header banner */}
+        <div className="h-28 bg-stone-950 border-b border-stone-800 relative">
+          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#EA580C_1px,transparent_1px)] [background-size:16px_16px]" />
+        </div>
         <div className="px-6 pb-6">
           {/* Avatar */}
           <div className="relative -mt-12 mb-4 w-fit">
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-violet-400 to-indigo-600 flex items-center justify-center text-white text-3xl font-extrabold border-4 border-white shadow-lg">
+            <div className="w-20 h-20 rounded-full bg-stone-900 border-4 border-white flex items-center justify-center text-orange-500 text-3xl font-bold shadow-md">
               {user?.name?.charAt(0)?.toUpperCase() || 'U'}
             </div>
-            <div className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-white border border-slate-200 flex items-center justify-center">
-              <div className={`w-3 h-3 rounded-full ${user ? 'bg-emerald-500' : 'bg-slate-300'}`} />
+            <div className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-white border border-stone-200 flex items-center justify-center">
+              <div className={`w-3 h-3 rounded-full ${user ? 'bg-emerald-500' : 'bg-stone-300'}`} />
             </div>
           </div>
 
           <div className="flex items-start justify-between flex-wrap gap-3">
             <div>
               {editMode ? (
-                <div className="space-y-2">
+                <div className="space-y-3">
                   <input
                     type="text"
                     value={name}
                     onChange={e => setName(e.target.value)}
-                    className="text-2xl font-bold text-slate-800 border-b-2 border-indigo-400 focus:outline-none bg-transparent w-full"
+                    className="text-2xl font-bold text-stone-900 border-b-2 border-orange-500 focus:outline-none bg-transparent w-full"
                     placeholder="Full Name"
                   />
                   <div>
-                    <label className="text-xs font-semibold text-slate-500 block mb-1">Class / Degree Program:</label>
+                    <label className="text-xs font-semibold text-stone-500 block mb-1">Class / Degree Program:</label>
                     <select
                       value={studentClass}
                       onChange={e => setStudentClass(e.target.value)}
-                      className="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                      className="px-3 py-1.5 rounded-lg border border-stone-300 text-xs font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"
                     >
                       <option value="MCA">MCA (Master of Computer Applications)</option>
                       <option value="BCA">BCA (Bachelor of Computer Applications)</option>
@@ -111,12 +117,15 @@ export default function ProfilePage() {
                 </div>
               ) : (
                 <>
-                  <h2 className="text-2xl font-bold text-slate-800">{user?.name}</h2>
-                  <p className="text-slate-500 text-sm mt-0.5">{user?.email}</p>
-                  <div className="flex items-center gap-2 mt-2 flex-wrap">
-                    <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold capitalize">{user?.role}</span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 text-xs font-bold uppercase tracking-wider">
-                      🎓 {user?.profile?.studentClass || studentClass || 'MCA'}
+                  <h2 className="text-2xl font-bold text-stone-900">{user?.name}</h2>
+                  <p className="text-stone-500 text-sm mt-0.5">{user?.email}</p>
+                  <div className="flex items-center gap-2 mt-2.5 flex-wrap">
+                    <span className="px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-800 text-xs font-semibold capitalize border border-stone-200">
+                      {user?.role}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-md bg-orange-50 text-orange-800 text-xs font-bold uppercase tracking-wider border border-orange-200/80 flex items-center gap-1.5">
+                      <GraduationCap className="w-3.5 h-3.5 text-orange-600" />
+                      {user?.profile?.studentClass || studentClass || 'MCA'}
                     </span>
                   </div>
                 </>
@@ -124,14 +133,27 @@ export default function ProfilePage() {
             </div>
 
             {!editMode ? (
-              <button onClick={() => setEditMode(true)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50 transition-colors">
-                <Settings className="w-3.5 h-3.5" /> Edit
+              <button
+                onClick={() => setEditMode(true)}
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-50 transition-colors"
+              >
+                <Settings className="w-3.5 h-3.5" /> Edit Profile
               </button>
             ) : (
               <div className="flex gap-2">
-                <button onClick={() => setEditMode(false)} className="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50 transition-colors">Cancel</button>
-                <button onClick={handleSave} disabled={saving} className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors disabled:opacity-50">
-                  <Save className="w-3.5 h-3.5" />{saving ? 'Saving…' : 'Save'}
+                <button
+                  onClick={() => setEditMode(false)}
+                  className="px-3.5 py-1.5 rounded-lg border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-50 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleSave}
+                  disabled={saving}
+                  className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 transition-colors disabled:opacity-50"
+                >
+                  <Save className="w-3.5 h-3.5" />
+                  {saving ? 'Saving…' : 'Save Changes'}
                 </button>
               </div>
             )}
@@ -140,56 +162,68 @@ export default function ProfilePage() {
       </div>
 
       {/* XP & Level */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-        <h3 className="font-bold text-slate-800 mb-4 flex items-center gap-2"><Zap className="w-4 h-4 text-indigo-500" />XP & Level</h3>
-        <div className="flex items-center gap-4 mb-4">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex flex-col items-center justify-center text-white shadow-lg">
-            <span className="text-xl font-extrabold leading-none">{level}</span>
-            <span className="text-xs opacity-70">Level</span>
+      <div className="bg-white rounded-xl border border-stone-200/90 shadow-card p-5">
+        <h3 className="font-bold text-stone-900 mb-4 flex items-center gap-2">
+          <Zap className="w-4 h-4 text-orange-600" /> Academic XP & Level
+        </h3>
+        <div className="flex items-center gap-4">
+          <div className="w-16 h-16 rounded-xl bg-stone-900 border border-stone-800 flex flex-col items-center justify-center text-orange-500 shadow-sm flex-shrink-0">
+            <span className="text-xl font-bold leading-none">{level}</span>
+            <span className="text-[10px] uppercase font-bold text-stone-400 mt-1">Level</span>
           </div>
           <div className="flex-1">
-            <div className="flex justify-between text-sm mb-1.5">
-              <span className="font-semibold text-slate-700">{xp.toLocaleString()} XP</span>
-              <span className="text-slate-400">{next.toLocaleString()} XP for Level {level + 1}</span>
+            <div className="flex justify-between text-xs font-semibold mb-1.5">
+              <span className="text-stone-900">{xp.toLocaleString()} XP Total</span>
+              <span className="text-stone-500">{next.toLocaleString()} XP for Level {level + 1}</span>
             </div>
-            <div className="h-3 rounded-full bg-slate-100">
-              <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-700" style={{ width: `${percent}%` }} />
+            <div className="h-2.5 rounded-full bg-stone-100 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-orange-600 transition-all duration-700"
+                style={{ width: `${percent}%` }}
+              />
             </div>
-            <p className="text-xs text-slate-400 mt-1">{Math.round(percent)}% to next level</p>
+            <p className="text-[11px] text-stone-400 mt-1.5">{Math.round(percent)}% progress toward next tier</p>
           </div>
         </div>
       </div>
 
-      {/* Stats */}
+      {/* Stats Grid */}
       <div className="grid grid-cols-3 gap-4">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 text-center">
-          <Flame className="w-6 h-6 text-orange-500 mx-auto mb-1" />
-          <p className="text-2xl font-extrabold text-slate-800">{streak}</p>
-          <p className="text-xs text-slate-500 mt-0.5">Current Streak</p>
+        <div className="bg-white rounded-xl border border-stone-200/90 shadow-card p-4 text-center">
+          <Flame className="w-5 h-5 text-orange-600 mx-auto mb-1" />
+          <p className="text-2xl font-bold text-stone-900">{streak}</p>
+          <p className="text-xs text-stone-500 mt-0.5">Current Streak</p>
         </div>
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 text-center">
-          <Trophy className="w-6 h-6 text-amber-500 mx-auto mb-1" />
-          <p className="text-2xl font-extrabold text-slate-800">{longestStreak}</p>
-          <p className="text-xs text-slate-500 mt-0.5">Best Streak</p>
+        <div className="bg-white rounded-xl border border-stone-200/90 shadow-card p-4 text-center">
+          <Trophy className="w-5 h-5 text-stone-800 mx-auto mb-1" />
+          <p className="text-2xl font-bold text-stone-900">{longestStreak}</p>
+          <p className="text-xs text-stone-500 mt-0.5">Best Streak</p>
         </div>
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 text-center">
-          <Star className="w-6 h-6 text-yellow-400 fill-yellow-400 mx-auto mb-1" />
-          <p className="text-2xl font-extrabold text-slate-800">{badges.length}</p>
-          <p className="text-xs text-slate-500 mt-0.5">Badges Earned</p>
+        <div className="bg-white rounded-xl border border-stone-200/90 shadow-card p-4 text-center">
+          <Star className="w-5 h-5 text-amber-500 fill-amber-500 mx-auto mb-1" />
+          <p className="text-2xl font-bold text-stone-900">{badges.length}</p>
+          <p className="text-xs text-stone-500 mt-0.5">Badges Earned</p>
         </div>
       </div>
 
       {/* Badges */}
       {badges.length > 0 && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-          <h3 className="font-bold text-slate-800 mb-4 flex items-center gap-2"><Shield className="w-4 h-4 text-indigo-500" />Achievements</h3>
+        <div className="bg-white rounded-xl border border-stone-200/90 shadow-card p-5">
+          <h3 className="font-bold text-stone-900 mb-4 flex items-center gap-2">
+            <Shield className="w-4 h-4 text-orange-600" /> Academic Achievements
+          </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {badges.map((b, i) => (
-              <div key={i} className="flex flex-col items-center gap-2 p-3 rounded-xl bg-gradient-to-br from-indigo-50 to-violet-50 border border-indigo-100">
-                <span className="text-3xl">{b.icon || '🏅'}</span>
+              <div
+                key={i}
+                className="flex flex-col items-center gap-2 p-3.5 rounded-lg bg-stone-50 border border-stone-200/80"
+              >
+                <div className="w-8 h-8 rounded-full bg-white border border-stone-200 flex items-center justify-center text-xs font-bold text-stone-800">
+                  {i + 1}
+                </div>
                 <div className="text-center">
-                  <p className="text-xs font-bold text-indigo-700">{b.title}</p>
-                  <p className="text-xs text-slate-400 mt-0.5">{b.description}</p>
+                  <p className="text-xs font-bold text-stone-900">{b.title}</p>
+                  <p className="text-[11px] text-stone-500 mt-0.5">{b.description}</p>
                 </div>
               </div>
             ))}

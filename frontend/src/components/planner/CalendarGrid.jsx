@@ -1,14 +1,14 @@
 import React from 'react';
-import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CalendarDays } from 'lucide-react';
 
 export const CalendarGrid = ({ days = [], selectedDayIdx = 0, onSelectDay }) => {
   return (
-    <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 md:p-6 space-y-4">
+    <div className="bg-white rounded-xl border border-stone-200/90 shadow-card p-4 md:p-6 space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-          <CalendarDays className="w-4 h-4 text-indigo-500" /> Study Calendar Timeline
+        <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+          <CalendarDays className="w-4 h-4 text-orange-600" /> Study Calendar Timeline
         </h3>
-        <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+        <span className="text-xs font-semibold text-stone-600 bg-stone-100 px-2.5 py-1 rounded-md border border-stone-200">
           {days.length} Days Scheduled
         </span>
       </div>
@@ -27,25 +27,25 @@ export const CalendarGrid = ({ days = [], selectedDayIdx = 0, onSelectDay }) => 
             <button
               key={day.date || idx}
               onClick={() => onSelectDay(idx)}
-              className={`flex flex-col items-center gap-1 p-3 rounded-2xl min-w-16 flex-shrink-0 transition-all ${
+              className={`flex flex-col items-center gap-1 p-2.5 rounded-lg min-w-14 flex-shrink-0 transition-all ${
                 isSelected
-                  ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 scale-105'
+                  ? 'bg-stone-900 text-white shadow-sm'
                   : isToday
-                  ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-orange-50 text-orange-800 border border-orange-200'
+                  : 'text-stone-600 hover:bg-stone-100'
               }`}
             >
-              <span className="text-[11px] font-bold uppercase tracking-wider opacity-80">
+              <span className="text-[10px] font-bold uppercase tracking-wider opacity-80">
                 {d.toLocaleDateString('en-US', { weekday: 'short' })}
               </span>
-              <span className={`text-lg font-black ${isSelected ? 'text-white' : 'text-slate-800'}`}>
+              <span className={`text-base font-bold ${isSelected ? 'text-white' : 'text-stone-900'}`}>
                 {d.getDate()}
               </span>
               <div className="flex items-center gap-1 mt-0.5">
                 {allCompleted ? (
-                  <span className={`text-[10px] font-bold ${isSelected ? 'text-emerald-200' : 'text-emerald-600'}`}>✓</span>
+                  <span className={`text-[10px] font-bold ${isSelected ? 'text-emerald-300' : 'text-emerald-600'}`}>✓</span>
                 ) : hasTask ? (
-                  <div className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-indigo-500'}`} />
+                  <div className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-orange-400' : 'bg-orange-600'}`} />
                 ) : (
                   <div className="w-1.5 h-1.5 rounded-full bg-transparent" />
                 )}

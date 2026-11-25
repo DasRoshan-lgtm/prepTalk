@@ -1,27 +1,32 @@
 import React from 'react';
-import { Flame, Trophy, Award } from 'lucide-react';
+import { Flame } from 'lucide-react';
 
 export const StreakCard = ({ currentStreak = 0, longestStreak = 0, xp = 0 }) => {
   return (
-    <div className="p-5 rounded-3xl bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-lg relative overflow-hidden">
-      <div className="absolute -right-3 -top-3 opacity-20 pointer-events-none">
-        <Flame className="w-24 h-24" />
-      </div>
-      <div className="relative z-10">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-orange-100 flex items-center gap-1">
-            <Flame className="w-4 h-4 fill-white text-white" /> Learning Streak
+    <div className="p-5 rounded-xl bg-white border border-stone-200/90 shadow-subtle text-left flex flex-col justify-between">
+      <div>
+        <div className="flex items-center justify-between mb-3 pb-2 border-b border-stone-100">
+          <span className="text-xs font-bold uppercase tracking-wider text-stone-700 flex items-center gap-1.5">
+            <Flame className="w-4 h-4 text-orange-600" />
+            Study Continuity
           </span>
-          <span className="text-xs bg-white/20 backdrop-blur-md px-2.5 py-0.5 rounded-full font-bold">
-            Best: {longestStreak}d
+          <span className="text-[11px] bg-stone-100 px-2 py-0.5 rounded font-mono font-semibold text-stone-800">
+            Record: {longestStreak}d
           </span>
         </div>
-        <p className="text-4xl font-black tracking-tight">{currentStreak} <span className="text-xl font-bold">Days</span></p>
-        <p className="text-xs text-orange-100 mt-1 font-medium">
-          {currentStreak > 0
-            ? '🔥 Great consistency! Study today to keep your streak alive.'
-            : 'Start studying today to ignite your streak!'}
+        <p className="text-3xl font-black text-stone-950 tracking-tight">
+          {currentStreak} <span className="text-base font-normal text-stone-700">Days</span>
         </p>
+        <p className="text-xs text-stone-700 mt-2 leading-relaxed">
+          {currentStreak > 0
+            ? 'Continuous active recall verified. Mark today\'s scheduled tasks complete to sustain your momentum.'
+            : 'Complete your first topic today to establish your consistency baseline.'}
+        </p>
+      </div>
+
+      <div className="pt-3 mt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-700">
+        <span>Accumulated XP</span>
+        <span className="font-bold text-stone-900">{xp.toLocaleString()} pts</span>
       </div>
     </div>
   );

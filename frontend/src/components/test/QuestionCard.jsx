@@ -9,19 +9,19 @@ export const QuestionCard = ({
   onSelectOption
 }) => {
   return (
-    <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-5">
-      <div className="flex items-center justify-between text-xs text-slate-500 font-semibold">
-        <span className="flex items-center gap-1.5 text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
-          <HelpCircle className="w-3.5 h-3.5" /> Question {questionNumber} of {totalQuestions}
+    <div className="bg-white rounded-xl border border-stone-200/90 shadow-card p-6 space-y-5">
+      <div className="flex items-center justify-between text-xs text-stone-500 font-semibold">
+        <span className="flex items-center gap-1.5 text-stone-900 bg-stone-100 px-2.5 py-1 rounded-md border border-stone-200">
+          <HelpCircle className="w-3.5 h-3.5 text-orange-600" /> Question {questionNumber} of {totalQuestions}
         </span>
-        <span className="uppercase tracking-wider">Multiple Choice</span>
+        <span className="uppercase tracking-wider text-[11px]">Multiple Choice</span>
       </div>
 
-      <h3 className="text-base md:text-lg font-bold text-slate-900 leading-snug">
+      <h3 className="text-base md:text-lg font-bold text-stone-900 leading-snug">
         {question.question || question.questionText}
       </h3>
 
-      <div className="space-y-3">
+      <div className="space-y-2.5">
         {(question.options || []).map((opt, oIdx) => {
           const isSelected = selectedOptionIndex === oIdx;
           const letter = String.fromCharCode(65 + oIdx);
@@ -30,17 +30,17 @@ export const QuestionCard = ({
             <button
               key={oIdx}
               onClick={() => onSelectOption(oIdx)}
-              className={`w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 ${
+              className={`w-full text-left p-3.5 rounded-lg border transition-all flex items-center gap-3 ${
                 isSelected
-                  ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 shadow-sm'
-                  : 'border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-slate-700'
+                  ? 'border-orange-600 bg-orange-50 text-stone-900 shadow-xs ring-1 ring-orange-500'
+                  : 'border-stone-200 hover:border-stone-400 hover:bg-stone-50 text-stone-800'
               }`}
             >
               <div
-                className={`w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs flex-shrink-0 transition-colors ${
+                className={`w-6 h-6 rounded-md flex items-center justify-center font-bold text-xs flex-shrink-0 transition-colors ${
                   isSelected
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'bg-slate-100 text-slate-600'
+                    ? 'bg-orange-600 text-white'
+                    : 'bg-stone-100 text-stone-600'
                 }`}
               >
                 {letter}

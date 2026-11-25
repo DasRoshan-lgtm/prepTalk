@@ -98,7 +98,7 @@ export const usePlannerStore = create((set, get) => ({
         useAuthStore.getState().updateUserGamification(isNowCompleted ? 50 : -50, res.data.currentStreak);
       }
 
-      get().setToast(isNowCompleted ? '🎉 Topic completed! +50 XP Earned!' : 'Topic marked as pending.');
+      get().setToast(isNowCompleted ? 'Topic completed! +50 XP Earned.' : 'Topic marked as pending.');
     } catch (err) {
       // Revert on failure
       set({ todayTasks: previousTasks });
