@@ -51,53 +51,82 @@ class MemoryCollection {
     return this.wrapDoc(doc);
   }
 
-  async find(query = {}) {
+  makeQueryChain(initialValue, isList = false) {
+    let current = initialValue;
+    const chain = {
+      select: () => chain,
+      sort: (sortObj = {}) => {
+        if (isList && Array.isArray(current)) {
+          const sortKeys = Object.keys(sortObj);
+          if (sortKeys.length > 0) {
+            const key = sortKeys[0];
+            const dir = sortObj[key];
+            current.sort((a, b) => {
+              const valA = a[key];
+              const valB = b[key];
+              if (valA === valB) return 0;
+              return (valA > valB ? 1 : -1) * dir;
+            });
+          }
+        }
+        return chain;
+      },
+      limit: (n) => {
+        if (isList && Array.isArray(current)) {
+          current = current.slice(0, n);
+        }
+        return chain;
+      },
+      lean: () => chain,
+      populate: (field) => {
+        if (field === 'studentIds') {
+          const hydrate = (doc) => {
+            if (!doc || !Array.isArray(doc.studentIds)) return doc;
+            doc.studentIds = doc.studentIds
+              .map((sid) => {
+                if (sid && typeof sid === 'object' && sid._id) return sid;
+                const u = memoryDb.users.data.get(String(sid));
+                return u ? memoryDb.users.wrapDoc(u) : null;
+              })
+              .filter(Boolean);
+            return doc;
+          };
+          if (isList && Array.isArray(current)) current = current.map(hydrate);
+          else if (current) current = hydrate(current);
+        }
+        return chain;
+      },
+      then: (resolve, reject) => Promise.resolve(current).then(resolve, reject),
+      catch: (reject) => Promise.resolve(current).catch(reject),
+      finally: (fn) => Promise.resolve(current).finally(fn)
+    };
+    return chain;
+  }
+
+  find(query = {}) {
     const results = [];
     for (const doc of this.data.values()) {
       if (this.matches(doc, query)) {
         results.push(this.wrapDoc(doc));
       }
     }
-
-    const chain = {
-      select: () => chain,
-      sort: (sortObj = {}) => {
-        const sortKeys = Object.keys(sortObj);
-        if (sortKeys.length > 0) {
-          const key = sortKeys[0];
-          const dir = sortObj[key];
-          results.sort((a, b) => {
-            const valA = a[key];
-            const valB = b[key];
-            if (valA === valB) return 0;
-            return (valA > valB ? 1 : -1) * dir;
-          });
-        }
-        return chain;
-      },
-      limit: (n) => results.slice(0, n),
-      lean: () => results,
-      populate: () => chain,
-      then: (resolve) => resolve(results)
-    };
-
-    return results;
+    return this.makeQueryChain(results, true);
   }
 
-  async findOne(query = {}) {
+  findOne(query = {}) {
     for (const doc of this.data.values()) {
       if (this.matches(doc, query)) {
-        return this.wrapDoc(doc);
+        return this.makeQueryChain(this.wrapDoc(doc), false);
       }
     }
-    return null;
+    return this.makeQueryChain(null, false);
   }
 
-  async findById(id) {
-    if (!id) return null;
+  findById(id) {
+    if (!id) return this.makeQueryChain(null, false);
     const strId = id.toString ? id.toString() : String(id);
     const doc = this.data.get(strId);
-    return doc ? this.wrapDoc(doc) : null;
+    return this.makeQueryChain(doc ? this.wrapDoc(doc) : null, false);
   }
 
   async findByIdAndUpdate(id, update = {}, options = {}) {
